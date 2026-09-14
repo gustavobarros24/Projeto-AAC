@@ -1,0 +1,691 @@
+  branch-misses                                      [Hardware event]
+  cache-misses                                       [Hardware event]
+  cache-references                                   [Hardware event]
+  cpu-cycles OR cycles                               [Hardware event]
+  instructions                                       [Hardware event]
+  stalled-cycles-backend OR idle-cycles-backend      [Hardware event]
+  stalled-cycles-frontend OR idle-cycles-frontend    [Hardware event]
+  alignment-faults                                   [Software event]
+  bpf-output                                         [Software event]
+  context-switches OR cs                             [Software event]
+  cpu-clock                                          [Software event]
+  cpu-migrations OR migrations                       [Software event]
+  dummy                                              [Software event]
+  emulation-faults                                   [Software event]
+  major-faults                                       [Software event]
+  minor-faults                                       [Software event]
+  page-faults OR faults                              [Software event]
+  task-clock                                         [Software event]
+  duration_time                                      [Tool event]
+  L1-dcache-load-misses                              [Hardware cache event]
+  L1-dcache-loads                                    [Hardware cache event]
+  L1-icache-load-misses                              [Hardware cache event]
+  L1-icache-loads                                    [Hardware cache event]
+  branch-load-misses                                 [Hardware cache event]
+  branch-loads                                       [Hardware cache event]
+  dTLB-load-misses                                   [Hardware cache event]
+  iTLB-load-misses                                   [Hardware cache event]
+
+branch:
+  br_mis_pred                                       
+       [Mispredicted or not predicted branch speculatively executed]
+        armv8_pmuv3_0/event=0x10/ 
+  br_pred                                           
+       [Predictable branch speculatively executed]
+        armv8_pmuv3_0/event=0x12/ 
+
+bus:
+  bus_read_total_mem                                
+       [This event counts read transactions from measured CMG local memory to
+        measured CMG]
+        armv8_pmuv3_0/event=0x316/ 
+  bus_read_total_pci                                
+       [This event counts read transactions from PCI controller to measured
+        CMG]
+        armv8_pmuv3_0/event=0x315/ 
+  bus_read_total_tofu                               
+       [This event counts read transactions from tofu controller to measured
+        CMG]
+        armv8_pmuv3_0/event=0x314/ 
+  bus_write_total_cmg0                              
+       [This event counts write transactions from measured CMG to CMG0, if
+        measured CMG is not CMG0]
+        armv8_pmuv3_0/event=0x318/ 
+  bus_write_total_cmg1                              
+       [This event counts write transactions from measured CMG to CMG1, if
+        measured CMG is not CMG1]
+        armv8_pmuv3_0/event=0x319/ 
+  bus_write_total_cmg2                              
+       [This event counts write transactions from measured CMG to CMG2, if
+        measured CMG is not CMG2]
+        armv8_pmuv3_0/event=0x31a/ 
+  bus_write_total_cmg3                              
+       [This event counts write transactions from measured CMG to CMG3, if
+        measured CMG is not CMG3]
+        armv8_pmuv3_0/event=0x31b/ 
+  bus_write_total_mem                               
+       [This event counts write transactions from measured CMG to measured CMG
+        local memory]
+        armv8_pmuv3_0/event=0x31e/ 
+  bus_write_total_pci                               
+       [This event counts write transactions from measured CMG to PCI
+        controller]
+        armv8_pmuv3_0/event=0x31d/ 
+  bus_write_total_tofu                              
+       [This event counts write transactions from measured CMG to tofu
+        controller]
+        armv8_pmuv3_0/event=0x31c/ 
+
+cache:
+  ea_l2                                             
+       [This event counts energy consumption per cycle of L2 cache]
+        armv8_pmuv3_0/event=0x3e0/ 
+  l1_miss_wait                                      
+       [This event counts outstanding L1D cache miss requests per cycle]
+        armv8_pmuv3_0/event=0x208/ 
+  l1d_cache                                         
+       [Level 1 data cache access]
+        armv8_pmuv3_0/event=0x4/ 
+  l1d_cache_refill                                  
+       [Level 1 data cache refill]
+        armv8_pmuv3_0/event=0x3/ 
+  l1d_cache_refill_dm                               
+       [This event counts L1D_CACHE_REFILL caused by demand access]
+        armv8_pmuv3_0/event=0x200/ 
+  l1d_cache_refill_hwprf                            
+       [This event counts L1D_CACHE_REFILL caused by hardware prefetch]
+        armv8_pmuv3_0/event=0x202/ 
+  l1d_cache_refill_prf                              
+       [This event counts L1D_CACHE_REFILL caused by software or hardware
+        prefetch]
+        armv8_pmuv3_0/event=0x49/ 
+  l1d_cache_wb                                      
+       [Attributable Level 1 data cache write-back]
+        armv8_pmuv3_0/event=0x15/ 
+  l1d_tlb_refill                                    
+       [Attributable Level 1 data TLB refill]
+        armv8_pmuv3_0/event=0x5/ 
+  l1i_cache                                         
+       [Attributable Level 1 instruction cache access]
+        armv8_pmuv3_0/event=0x14/ 
+  l1i_cache_refill                                  
+       [Level 1 instruction cache refill]
+        armv8_pmuv3_0/event=0x1/ 
+  l1i_miss_wait                                     
+       [This event counts outstanding L1I cache miss requests per cycle]
+        armv8_pmuv3_0/event=0x209/ 
+  l1i_tlb_refill                                    
+       [Attributable Level 1 instruction TLB refill]
+        armv8_pmuv3_0/event=0x2/ 
+  l2_miss_count                                     
+       [This event counts the number of times of L2 cache miss]
+        armv8_pmuv3_0/event=0x309/ 
+  l2_miss_wait                                      
+       [This event counts outstanding L2 cache miss requests per cycle]
+        armv8_pmuv3_0/event=0x308/ 
+  l2d_cache                                         
+       [Level 2 data cache access]
+        armv8_pmuv3_0/event=0x16/ 
+  l2d_cache_mibmch_prf                              
+       [This event counts operations where software or hardware prefetch hits
+        an L2 cache refill buffer allocated by demand access]
+        armv8_pmuv3_0/event=0x326/ 
+  l2d_cache_refill                                  
+       [Level 2 data refill]
+        armv8_pmuv3_0/event=0x17/ 
+  l2d_cache_refill_dm                               
+       [This event counts L2D_CACHE_REFILL caused by demand access]
+        armv8_pmuv3_0/event=0x300/ 
+  l2d_cache_refill_hwprf                            
+       [This event counts L2D_CACHE_REFILL caused by hardware prefetch]
+        armv8_pmuv3_0/event=0x302/ 
+  l2d_cache_refill_prf                              
+       [This event counts L2D_CACHE_REFILL caused by software or hardware
+        prefetch]
+        armv8_pmuv3_0/event=0x59/ 
+  l2d_cache_swap_local                              
+       [This event counts operations where demand access hits an L2 cache
+        refill buffer allocated by software or hardware prefetch]
+        armv8_pmuv3_0/event=0x396/ 
+  l2d_cache_wb                                      
+       [Attributable Level 2 data cache write-back]
+        armv8_pmuv3_0/event=0x18/ 
+  l2d_swap_dm                                       
+       [This event counts operations where demand access hits an L2 cache
+        refill buffer allocated by software or hardware prefetch]
+        armv8_pmuv3_0/event=0x325/ 
+  l2d_tlb                                           
+       [Attributable Level 2 data or unified TLB access]
+        armv8_pmuv3_0/event=0x2f/ 
+  l2d_tlb_refill                                    
+       [Attributable Level 2 data TLB refill]
+        armv8_pmuv3_0/event=0x2d/ 
+  l2i_tlb                                           
+       [Attributable Level 2 instruction TLB access]
+        armv8_pmuv3_0/event=0x30/ 
+  l2i_tlb_refill                                    
+       [Attributable Level 2 instruction TLB refill]
+        armv8_pmuv3_0/event=0x2e/ 
+
+cycle:
+  cpu_cycles                                        
+       [Cycle]
+        armv8_pmuv3_0/event=0x11/ 
+
+exception:
+  exc_dabort                                        
+       [Exception taken, Data Abort and SError]
+        armv8_pmuv3_0/event=0x84/ 
+  exc_fiq                                           
+       [Exception taken, FIQ]
+        armv8_pmuv3_0/event=0x87/ 
+  exc_hvc                                           
+       [Exception taken, Hypervisor Call]
+        armv8_pmuv3_0/event=0x8a/ 
+  exc_irq                                           
+       [Exception taken, IRQ]
+        armv8_pmuv3_0/event=0x86/ 
+  exc_pabort                                        
+       [Exception taken, Instruction Abort]
+        armv8_pmuv3_0/event=0x83/ 
+  exc_smc                                           
+       [Exception taken, Secure Monitor Call]
+        armv8_pmuv3_0/event=0x88/ 
+  exc_svc                                           
+       [Exception taken, Supervisor Call]
+        armv8_pmuv3_0/event=0x82/ 
+  exc_taken                                         
+       [Exception taken]
+        armv8_pmuv3_0/event=0x9/ 
+  exc_undef                                         
+       [Exception taken, Other synchronous]
+        armv8_pmuv3_0/event=0x81/ 
+
+instruction:
+  ase_spec                                          
+       [Operation speculatively executed, Advanced SIMD instruction]
+        armv8_pmuv3_0/event=0x74/ 
+  bc_ld_spec                                        
+       [This event counts architecturally executed SIMD broadcast
+        floating-point load operations]
+        armv8_pmuv3_0/event=0x11a/ 
+  br_immed_spec                                     
+       [Branch speculatively executed, immediate branch]
+        armv8_pmuv3_0/event=0x78/ 
+  br_indirect_spec                                  
+       [Branch speculatively executed, indirect branch]
+        armv8_pmuv3_0/event=0x7a/ 
+  br_return_spec                                    
+       [Branch speculatively executed, procedure return]
+        armv8_pmuv3_0/event=0x79/ 
+  cid_write_retired                                 
+       [Instruction architecturally executed, condition code check pass, write
+        to CONTEXTIDR]
+        armv8_pmuv3_0/event=0xb/ 
+  crypto_spec                                       
+       [Operation speculatively executed, Cryptographic instruction]
+        armv8_pmuv3_0/event=0x77/ 
+  dczva_spec                                        
+       [This event counts architecturally executed zero blocking operations
+        due to the 'DC ZVA' instruction]
+        armv8_pmuv3_0/event=0x9f/ 
+  dmb_spec                                          
+       [Barrier speculatively executed, DMB]
+        armv8_pmuv3_0/event=0x7e/ 
+  dp_spec                                           
+       [Operation speculatively executed, integer data processing]
+        armv8_pmuv3_0/event=0x73/ 
+  dsb_spec                                          
+       [Barrier speculatively executed, DSB]
+        armv8_pmuv3_0/event=0x7d/ 
+  effective_inst_spec                               
+       [This event counts architecturally executed instructions, excluding the
+        MOVPRFX instruction]
+        armv8_pmuv3_0/event=0x121/ 
+  exc_return                                        
+       [Instruction architecturally executed, condition check pass, exception
+        return]
+        armv8_pmuv3_0/event=0xa/ 
+  fp_ld_spec                                        
+       [This event counts architecturally executed NOSIMD load operations that
+        using SIMD&FP registers]
+        armv8_pmuv3_0/event=0x112/ 
+  fp_mv_spec                                        
+       [This event counts architecturally executed floating-point move
+        operations]
+        armv8_pmuv3_0/event=0x105/ 
+  fp_st_spec                                        
+       [This event counts architecturally executed NOSIMD store operations
+        that using SIMD&FP registers]
+        armv8_pmuv3_0/event=0x113/ 
+  iel_spec                                          
+       [This event counts architecturally executed inter-element manipulation
+        operations]
+        armv8_pmuv3_0/event=0x109/ 
+  inst_retired                                      
+       [Instruction architecturally executed]
+        armv8_pmuv3_0/event=0x8/ 
+  inst_spec                                         
+       [Operation speculatively executed]
+        armv8_pmuv3_0/event=0x1b/ 
+  ireg_spec                                         
+       [This event counts architecturally executed inter-register manipulation
+        operations]
+        armv8_pmuv3_0/event=0x10a/ 
+  isb_spec                                          
+       [Barrier speculatively executed, ISB]
+        armv8_pmuv3_0/event=0x7c/ 
+  ld_spec                                           
+       [Operation speculatively executed, load]
+        armv8_pmuv3_0/event=0x70/ 
+  ldrex_spec                                        
+       [Exclusive operation speculatively executed, LDREX or LDX]
+        armv8_pmuv3_0/event=0x6c/ 
+  ldst_spec                                         
+       [Operation speculatively executed, load or store]
+        armv8_pmuv3_0/event=0x72/ 
+  pc_write_spec                                     
+       [Operation speculatively executed, software change of the PC]
+        armv8_pmuv3_0/event=0x76/ 
+  post_index_spec                                   
+       [This event counts architecturally executed operations that uses
+        'post-index' as its addressing mode]
+        armv8_pmuv3_0/event=0x124/ 
+  prd_spec                                          
+       [This event counts architecturally executed operations that using
+        predicate register]
+        armv8_pmuv3_0/event=0x108/ 
+  pre_index_spec                                    
+       [This event counts architecturally executed operations that uses
+        'pre-index' as its addressing mode]
+        armv8_pmuv3_0/event=0x123/ 
+  st_spec                                           
+       [Operation speculatively executed, store]
+        armv8_pmuv3_0/event=0x71/ 
+  strex_spec                                        
+       [Exclusive operation speculatively executed, STREX or STX]
+        armv8_pmuv3_0/event=0x6f/ 
+  sw_incr                                           
+       [Instruction architecturally executed, Condition code check pass,
+        software increment]
+        armv8_pmuv3_0/event=0/ 
+  vfp_spec                                          
+       [Operation speculatively executed, floating-point instruction]
+        armv8_pmuv3_0/event=0x75/ 
+
+memory:
+  ea_memory                                         
+       [This event counts energy consumption per cycle of CMG local memory]
+        armv8_pmuv3_0/event=0x3e8/ 
+
+other:
+  _0inst_commit                                     
+       [This event counts every cycle that no instruction was committed, but
+        counts at the time when commits MOVPRFX only]
+        armv8_pmuv3_0/event=0x190/ 
+  _1inst_commit                                     
+       [This event counts every cycle that one instruction is committed]
+        armv8_pmuv3_0/event=0x191/ 
+  _2inst_commit                                     
+       [This event counts every cycle that two instructions are committed]
+        armv8_pmuv3_0/event=0x192/ 
+  _3inst_commit                                     
+       [This event counts every cycle that three instructions are committed]
+        armv8_pmuv3_0/event=0x193/ 
+  _4inst_commit                                     
+       [This event counts every cycle that four instructions are committed]
+        armv8_pmuv3_0/event=0x194/ 
+  br_comp_wait                                      
+       [This event counts every cycle that no instruction was committed and
+        the oldest and uncommitted instruction is a branch instruction]
+        armv8_pmuv3_0/event=0x18b/ 
+  ea_core                                           
+       [This event counts energy consumption per cycle of core]
+        armv8_pmuv3_0/event=0x1e0/ 
+  eu_comp_wait                                      
+       [This event counts every cycle that no instruction was committed and
+        the oldest and uncommitted instruction is an integer or
+        floating-point/SIMD instruction]
+        armv8_pmuv3_0/event=0x189/ 
+  fl_comp_wait                                      
+       [This event counts every cycle that no instruction was committed and
+        the oldest and uncommitted instruction is a floating-point/SIMD
+        instruction]
+        armv8_pmuv3_0/event=0x18a/ 
+  l1hwpf_inj_alloc_pf                               
+       [This event counts allocation type prefetch injection requests to L1D
+        cache generated by hardware prefetcher]
+        armv8_pmuv3_0/event=0x231/ 
+  l1hwpf_inj_noalloc_pf                             
+       [This event counts non-allocation type prefetch injection requests to
+        L1D cache generated by hardware prefetcher]
+        armv8_pmuv3_0/event=0x232/ 
+  l1hwpf_stream_pf                                  
+       [This event counts streaming prefetch requests to L1D cache generated
+        by hardware prefetcher]
+        armv8_pmuv3_0/event=0x230/ 
+  l2hwpf_inj_alloc_pf                               
+       [This event counts allocation type prefetch injection requests to L2
+        cache generated by hardware prefetcher]
+        armv8_pmuv3_0/event=0x234/ 
+  l2hwpf_inj_noalloc_pf                             
+       [This event counts non-allocation type prefetch injection requests to
+        L2 cache generated by hardware prefetcher]
+        armv8_pmuv3_0/event=0x235/ 
+  l2hwpf_other                                      
+       [This event counts prefetch requests to L2 cache generated by the other
+        causes]
+        armv8_pmuv3_0/event=0x236/ 
+  l2hwpf_stream_pf                                  
+       [This event counts streaming prefetch requests to L2 cache generated by
+        hardware prefecher]
+        armv8_pmuv3_0/event=0x233/ 
+  ld_comp_wait                                      
+       [This event counts every cycle that no instruction was committed
+        because the oldest and uncommitted load/store/prefetch operation waits
+        for L1D cache, L2 cache and memory access]
+        armv8_pmuv3_0/event=0x184/ 
+  ld_comp_wait_ex                                   
+       [This event counts every cycle that no instruction was committed
+        because the oldest and uncommitted integer load operation waits for
+        L1D cache, L2 cache and memory access]
+        armv8_pmuv3_0/event=0x185/ 
+  ld_comp_wait_l1_miss                              
+       [This event counts every cycle that no instruction was committed
+        because the oldest and uncommitted load/store/prefetch operation waits
+        for L2 cache access]
+        armv8_pmuv3_0/event=0x182/ 
+  ld_comp_wait_l1_miss_ex                           
+       [This event counts every cycle that no instruction was committed
+        because the oldest and uncommitted integer load operation waits for L2
+        cache access]
+        armv8_pmuv3_0/event=0x183/ 
+  ld_comp_wait_l2_miss                              
+       [This event counts every cycle that no operation was committed because
+        the oldest and uncommitted load/store/prefetch operation waits for
+        memory access]
+        armv8_pmuv3_0/event=0x180/ 
+  ld_comp_wait_l2_miss_ex                           
+       [This event counts every cycle that no instruction was committed
+        because the oldest and uncommitted integer load operation waits for
+        memory access]
+        armv8_pmuv3_0/event=0x181/ 
+  ld_comp_wait_pfp_busy                             
+       [This event counts every cycle that no instruction was committed due to
+        the lack of an available prefetch port]
+        armv8_pmuv3_0/event=0x186/ 
+  ld_comp_wait_pfp_busy_ex                          
+       [This event counts the LD_COMP_WAIT_PFP_BUSY caused by an integer load
+        operation]
+        armv8_pmuv3_0/event=0x187/ 
+  ld_comp_wait_pfp_busy_swpf                        
+       [This event counts the LD_COMP_WAIT_PFP_BUSY caused by a software
+        prefetch instruction]
+        armv8_pmuv3_0/event=0x188/ 
+  rob_empty                                         
+       [This event counts every cycle that no instruction was committed
+        because the CSE is empty]
+        armv8_pmuv3_0/event=0x18c/ 
+  rob_empty_stq_busy                                
+       [This event counts every cycle that no instruction was committed
+        because the CSE is empty and the store port (SP) is full]
+        armv8_pmuv3_0/event=0x18d/ 
+  single_movprfx_commit                             
+       [This event counts every cycle that only the MOVPRFX instruction is
+        committed]
+        armv8_pmuv3_0/event=0x199/ 
+  uop_only_commit                                   
+       [This event counts every cycle that only any micro-operations are
+        committed]
+        armv8_pmuv3_0/event=0x198/ 
+  uop_split                                         
+       [This event counts the occurrence count of the micro-operation split]
+        armv8_pmuv3_0/event=0x139/ 
+  wfe_wfi_cycle                                     
+       [This event counts every cycle that the instruction unit is halted by
+        the WFE/WFI instruction]
+        armv8_pmuv3_0/event=0x18e/ 
+
+pipeline:
+  eaga_val                                          
+       [This event counts valid cycles of EAGA pipeline]
+        armv8_pmuv3_0/event=0x1a0/ 
+  eagb_val                                          
+       [This event counts valid cycles of EAGB pipeline]
+        armv8_pmuv3_0/event=0x1a1/ 
+  exa_val                                           
+       [This event counts valid cycles of EXA pipeline]
+        armv8_pmuv3_0/event=0x1a2/ 
+  exb_val                                           
+       [This event counts valid cycles of EXB pipeline]
+        armv8_pmuv3_0/event=0x1a3/ 
+  fla_val                                           
+       [This event counts valid cycles of FLA pipeline]
+        armv8_pmuv3_0/event=0x1a4/ 
+  fla_val_prd_cnt                                   
+       [This event counts the number of 1's in the predicate bits of request
+        in FLA pipeline, where it is corrected so that it becomes 16 when all
+        bits are 1]
+        armv8_pmuv3_0/event=0x1b4/ 
+  flb_val                                           
+       [This event counts valid cycles of FLB pipeline]
+        armv8_pmuv3_0/event=0x1a5/ 
+  flb_val_prd_cnt                                   
+       [This event counts the number of 1's in the predicate bits of request
+        in FLB pipeline, where it is corrected so that it becomes 16 when all
+        bits are 1]
+        armv8_pmuv3_0/event=0x1b5/ 
+  l1_pipe0_comp                                     
+       [This event counts completed requests in L1D cache pipeline#0]
+        armv8_pmuv3_0/event=0x260/ 
+  l1_pipe0_comp_prd_cnt                             
+       [This event counts the number of 1's in the predicate bits of request
+        in L1D cache pipeline#0, where it is corrected so that it becomes 16
+        when all bits are 1]
+        armv8_pmuv3_0/event=0x2b8/ 
+  l1_pipe0_val                                      
+       [This event counts valid cycles of L1D cache pipeline#0]
+        armv8_pmuv3_0/event=0x240/ 
+  l1_pipe0_val_iu_not_sec0                          
+       [This event counts requests in L1D cache pipeline#0 that its sector
+        cache ID is not 0]
+        armv8_pmuv3_0/event=0x2a0/ 
+  l1_pipe0_val_iu_tag_adrs_pfe                      
+       [This event counts requests in L1D cache pipeline#0 that its pfe bit of
+        tagged address is 1]
+        armv8_pmuv3_0/event=0x251/ 
+  l1_pipe0_val_iu_tag_adrs_sce                      
+       [This event counts requests in L1D cache pipeline#0 that its sce bit of
+        tagged address is 1]
+        armv8_pmuv3_0/event=0x250/ 
+  l1_pipe1_comp                                     
+       [This event counts completed requests in L1D cache pipeline#1]
+        armv8_pmuv3_0/event=0x261/ 
+  l1_pipe1_comp_prd_cnt                             
+       [This event counts the number of 1's in the predicate bits of request
+        in L1D cache pipeline#1, where it is corrected so that it becomes 16
+        when all bits are 1]
+        armv8_pmuv3_0/event=0x2b9/ 
+  l1_pipe1_val                                      
+       [This event counts valid cycles of L1D cache pipeline#1]
+        armv8_pmuv3_0/event=0x241/ 
+  l1_pipe1_val_iu_not_sec0                          
+       [This event counts requests in L1D cache pipeline#1 that its sector
+        cache ID is not 0]
+        armv8_pmuv3_0/event=0x2a1/ 
+  l1_pipe1_val_iu_tag_adrs_pfe                      
+       [This event counts requests in L1D cache pipeline#1 that its pfe bit of
+        tagged address is 1]
+        armv8_pmuv3_0/event=0x253/ 
+  l1_pipe1_val_iu_tag_adrs_sce                      
+       [This event counts requests in L1D cache pipeline#1 that its sce bit of
+        tagged address is 1]
+        armv8_pmuv3_0/event=0x252/ 
+  l1_pipe_abort_stld_intlk                          
+       [This event counts aborted requests in L1D pipelines that due to
+        store-load interlock]
+        armv8_pmuv3_0/event=0x274/ 
+  l1_pipe_comp_gather_0flow                         
+       [This event counts the number of times where 2 elements of the gather
+        instructions became 0 flow because both predicate values are 0]
+        armv8_pmuv3_0/event=0x2b2/ 
+  l1_pipe_comp_gather_1flow                         
+       [This event counts the number of times where 2 elements of the gather
+        instructions became 1 flow because 2 elements could be combined]
+        armv8_pmuv3_0/event=0x2b1/ 
+  l1_pipe_comp_gather_2flow                         
+       [This event counts the number of times where 2 elements of the gather
+        instructions became 2 flows because 2 elements could not be combined]
+        armv8_pmuv3_0/event=0x2b0/ 
+  l1_pipe_comp_scatter_1flow                        
+       [This event counts the number of flows of the scatter instructions]
+        armv8_pmuv3_0/event=0x2b3/ 
+  l1i_pipe_comp                                     
+       [This event counts completed requests in L1I cache pipeline]
+        armv8_pmuv3_0/event=0x268/ 
+  l1i_pipe_val                                      
+       [This event counts valid cycles of L1I cache pipeline]
+        armv8_pmuv3_0/event=0x269/ 
+  l2_pipe_comp_all                                  
+       [This event counts completed requests in L2 cache pipeline]
+        armv8_pmuv3_0/event=0x350/ 
+  l2_pipe_comp_pf_l2mib_mch                         
+       [This event counts operations where software or hardware prefetch hits
+        an L2 cache refill buffer allocated by demand access]
+        armv8_pmuv3_0/event=0x370/ 
+  l2_pipe_val                                       
+       [This event counts valid cycles of L2 cache pipeline]
+        armv8_pmuv3_0/event=0x330/ 
+  prx_val                                           
+       [This event counts valid cycles of PRX pipeline]
+        armv8_pmuv3_0/event=0x1a6/ 
+  stall_backend                                     
+       [No operation issued due to the backend]
+        armv8_pmuv3_0/event=0x24/ 
+  stall_frontend                                    
+       [No operation issued because of the frontend]
+        armv8_pmuv3_0/event=0x23/ 
+
+sve:
+  ase_sve_int_spec                                  
+       [Advanced SIMD and SVE integer Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8043/ 
+  ase_sve_ld_multi_spec                             
+       [Advanced SIMD and SVE contiguous load multiple vector Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80a5/ 
+  ase_sve_ld_spec                                   
+       [Advanced SIMD and SVE load Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8085/ 
+  ase_sve_st_multi_spec                             
+       [Advanced SIMD and SVE contiguous store multiple vector Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80a6/ 
+  ase_sve_st_spec                                   
+       [Advanced SIMD and SVE store Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8086/ 
+  base_ld_reg_spec                                  
+       [General-purpose register load Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8089/ 
+  base_st_reg_spec                                  
+       [General-purpose register store Operations speculatively executed]
+        armv8_pmuv3_0/event=0x808a/ 
+  fp_cvt_spec                                       
+       [floating-point convert Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8038/ 
+  fp_dp_fixed_ops_spec                              
+       [Non-scalable double-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c7/ 
+  fp_dp_scale_ops_spec                              
+       [Scalable double-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c6/ 
+  fp_fixed_ops_spec                                 
+       [Non-scalable floating-point element Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80c1/ 
+  fp_fma_spec                                       
+       [Floating-point FMA Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8028/ 
+  fp_hp_fixed_ops_spec                              
+       [Non-scalable half-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c3/ 
+  fp_hp_scale_ops_spec                              
+       [Scalable half-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c2/ 
+  fp_recpe_spec                                     
+       [Floating-point reciprocal estimate Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8034/ 
+  fp_scale_ops_spec                                 
+       [Scalable floating-point element Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80c0/ 
+  fp_sp_fixed_ops_spec                              
+       [Non-scalable single-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c5/ 
+  fp_sp_scale_ops_spec                              
+       [Scalable single-precision floating-point element Operations
+        speculatively executed]
+        armv8_pmuv3_0/event=0x80c4/ 
+  fp_spec                                           
+       [Floating-point Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8010/ 
+  prf_spec                                          
+       [Prefetch Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8087/ 
+  simd_inst_retired                                 
+       [SIMD Instruction architecturally executed]
+        armv8_pmuv3_0/event=0x8000/ 
+  sve_inst_retired                                  
+       [Instruction architecturally executed, SVE]
+        armv8_pmuv3_0/event=0x8002/ 
+  sve_ld_gather_spec                                
+       [SVE gather-load Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80ad/ 
+  sve_ldff_spec                                     
+       [SVE First-fault load Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80bc/ 
+  sve_ldr_preg_spec                                 
+       [SVE load predicate register Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8095/ 
+  sve_ldr_reg_spec                                  
+       [SVE unpredicated load register Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8091/ 
+  sve_math_spec                                     
+       [SVE Math accelerator Operations speculatively executed]
+        armv8_pmuv3_0/event=0x800e/ 
+  sve_movprfx_spec                                  
+       [SVE MOVPRFX Operations speculatively executed]
+        armv8_pmuv3_0/event=0x807c/ 
+  sve_movprfx_u_spec                                
+       [SVE MOVPRFX unfused Operations speculatively executed]
+        armv8_pmuv3_0/event=0x807f/ 
+  sve_pred_spec                                     
+       [SVE predicated Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8074/ 
+  sve_prf_contig_spec                               
+       [SVE contiguous prefetch element Operations speculatively executed]
+        armv8_pmuv3_0/event=0x809f/ 
+  sve_prf_gather_spec                               
+       [SVE gather-prefetch Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80af/ 
+  sve_st_scatter_spec                               
+       [SVE scatter-store Operations speculatively executed]
+        armv8_pmuv3_0/event=0x80ae/ 
+  sve_str_preg_spec                                 
+       [SVE store predicate register Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8096/ 
+  sve_str_reg_spec                                  
+       [SVE unpredicated store register Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8092/ 
+  uop_spec                                          
+       [Microarchitectural operation, Operations speculatively executed]
+        armv8_pmuv3_0/event=0x8008/ 
+  rNNN                                               [Raw hardware event descriptor]
+  cpu/t1=v1[,t2=v2,t3 ...]/modifier                  [Raw hardware event descriptor]
+  mem:<addr>[/len][:access]                          [Hardware breakpoint]
+
+Metric Groups:
+

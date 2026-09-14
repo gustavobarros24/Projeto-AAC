@@ -1,0 +1,126 @@
+# callstacks file version: 8
+#    rowid	    parent	       rva	 loop	 system	                                function	binary	instance_start_rva	instance_size	instance_end_rva	finst_rowid	roi	is_inlined	jit_method_id	tripcounts_roi	flops_roi	cachesim_roi	data_transfer_roi	projection_roi
+         1	        -1	      6416	    0	      0	                                  _start	/home/pg61153/WA2/bin/jacobi	6416	47	0	12	0	0	0	0	0	0	0	0
+         2	        -1	    129591	    0	      1	                                 [stack]	[stack]	0	0	0	1	0	0	0	0	0	0	0	0
+         3	         2	      6461	    0	      0	                                  _start	/home/pg61153/WA2/bin/jacobi	6416	47	0	12	0	0	0	0	0	0	0	0
+         4	       118	    144530	    1	      1	     [Loop@0x23404 in __libc_start_main]	/lib64/libc.so.6	144388,144632	230,102	0	7	0	0	0	0	0	0	0	0
+         5	         4	      5452	    0	      0	                                    main	/home/pg61153/WA2/bin/jacobi	4576	1790	0	13	0	0	0	0	0	0	0	0
+         6	         5	      6738	    0	      0	std::vector<double, std::allocator<double>>::vector.constprop.49	/home/pg61153/WA2/bin/jacobi	6656	102	0	14	0	0	0	0	0	0	0	0
+         7	       120	   1444763	    1	      1	[Loop@0x160b9b in __memset_avx2_unaligned_erms]	/lib64/libc.so.6	1444763	31	0	35	0	0	0	0	0	0	0	0
+         8	         4	      5465	    0	      0	                                    main	/home/pg61153/WA2/bin/jacobi	4576	1790	0	13	0	0	0	0	0	0	0	0
+         9	         8	      6738	    0	      0	std::vector<double, std::allocator<double>>::vector.constprop.49	/home/pg61153/WA2/bin/jacobi	6656	102	0	14	0	0	0	0	0	0	0	0
+        10	       122	   1444767	    1	      1	[Loop@0x160b9b in __memset_avx2_unaligned_erms]	/lib64/libc.so.6	1444763	31	0	35	0	0	0	0	0	0	0	0
+        11	         4	      5484	    0	      0	                                    main	/home/pg61153/WA2/bin/jacobi	4576	1790	0	13	0	0	0	0	0	0	0	0
+        12	        88	      8834	    1	      0	      [Loop@0x402278 in initialize_grid]	/home/pg61153/WA2/bin/jacobi	8824	50	8658	15	0	0	0	0	0	0	0	0
+        13	         4	      5519	    0	      0	                                    main	/home/pg61153/WA2/bin/jacobi	4576	1790	0	13	0	0	0	0	0	0	0	0
+        14	        90	      8376	    1	      0	     [Loop@0x402088 in run_base_stencil]	/home/pg61153/WA2/bin/jacobi	8328	74	8402	19	0	0	0	0	0	0	0	0
+        15	        14	     71424	    0	      1	                           GOMP_parallel	/lib64/libgomp.so.1	71360	85	0	2	0	0	0	0	0	0	0	0
+        16	        62	    113362	    1	      1	          [Loop@0x1ba08 in func@0x1b6d4]	/lib64/libgomp.so.1	113160,114920,114960,115072,115280,115834	377,39,79,55,60,64	0	4	0	0	0	0	0	0	0	0
+        17	        16	   1306412	    0	      1	           tpss_pthread_create_mod2_ver0	/share/apps-x86/ohpc/pub/apps/intel/oneapi/advisor/2024.2/lib64/libtpsstool.so	1304992	4464	0	37	0	0	0	0	0	0	0	0
+        18	        17	     35317	    0	      1	                          pthread_create	/lib64/libpthread.so.0	33888	3956	0	3	0	0	0	0	0	0	0	0
+        19	        18	     28734	    0	      1	                           create_thread	/lib64/libpthread.so.0	28624	418	0	9	0	0	0	0	0	0	0	0
+        20	        19	   9775945	    0	      1	                           func@0x952670	/share/apps-x86/ohpc/pub/apps/intel/oneapi/advisor/2024.2/lib64/libtpsstool.so	9774704	1680	0	39	0	0	0	0	0	0	0	0
+        21	        20	   1035701	    0	      1	                                   clone	/lib64/libc.so.6	1035648	94	0	38	0	0	0	0	0	0	0	0
+        22	        14	     71429	    0	      1	                           GOMP_parallel	/lib64/libgomp.so.1	71360	85	0	2	0	0	0	0	0	0	0	0
+        23	        94	      7566	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        24	        61	    115065	    1	      1	          [Loop@0x1b7cc in func@0x1b6d4]	/lib64/libgomp.so.1	112588,113160,113544,113712,113736,113904,114424,114616,114736,114920,114960,115072,115136,115216,115344,115480,115712,116640	568,377,147,20,167,513,186,117,177,39,111,55,71,124,85,221,927,683	0	6	0	0	0	0	0	0	0	0
+        25	        66	    122434	    1	      1	          [Loop@0x1de40 in func@0x1de04]	/lib64/libgomp.so.1	122432	17	0	25	0	0	0	0	0	0	0	0
+        26	        94	      7576	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        27	        14	    117372	    0	      1	                            func@0x1ca54	/lib64/libgomp.so.1	117332	400	0	28	0	0	0	0	0	0	0	0
+        28	        69	    122890	    1	      1	          [Loop@0x1e008 in func@0x1dfb4]	/lib64/libgomp.so.1	122888	18	0	29	0	0	0	0	0	0	0	0
+        29	        94	      7585	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        30	        94	      7621	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        31	        94	      7609	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        32	        -1	    111456	    0	      1	                            func@0x1b2e4	/lib64/libgomp.so.1	111332	128	0	32	0	0	0	0	0	0	0	0
+        33	        -1	   1035714	    0	      1	                                   clone	/lib64/libc.so.6	1035648	94	0	38	0	0	0	0	0	0	0	0
+        34	       116	     33145	    1	      1	           [Loop@0x8155 in start_thread]	/lib64/libpthread.so.0	33109,33392,33479,33824	211,25,315,25	0	10	0	0	0	0	0	0	0	0
+        35	        34	   3677252	    0	      1	       tpss_thread_start_routine_wrapper	/share/apps-x86/ohpc/pub/apps/intel/oneapi/advisor/2024.2/lib64/libtpsstool.so	3676320	1788	0	40	0	0	0	0	0	0	0	0
+        36	        71	    111785	    1	      1	          [Loop@0x1b470 in func@0x1b364]	/lib64/libgomp.so.1	111728	74	0	33	0	0	0	0	0	0	0	0
+        37	        74	    122890	    1	      1	          [Loop@0x1e008 in func@0x1dfb4]	/lib64/libgomp.so.1	122888	18	0	29	0	0	0	0	0	0	0	0
+        38	        71	    111735	    1	      1	          [Loop@0x1b470 in func@0x1b364]	/lib64/libgomp.so.1	111728	74	0	33	0	0	0	0	0	0	0	0
+        39	        78	    122434	    1	      1	          [Loop@0x1de40 in func@0x1de04]	/lib64/libgomp.so.1	122432	17	0	25	0	0	0	0	0	0	0	0
+        40	        71	    111773	    1	      1	          [Loop@0x1b470 in func@0x1b364]	/lib64/libgomp.so.1	111728	74	0	33	0	0	0	0	0	0	0	0
+        41	       102	      7585	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        42	       102	      7547	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        43	       102	      7576	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        44	       102	      7617	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        45	       102	      7609	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        46	       102	      7621	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        47	        74	    122902	    1	      1	          [Loop@0x1e008 in func@0x1dfb4]	/lib64/libgomp.so.1	122888	18	0	29	0	0	0	0	0	0	0	0
+        48	        74	    122897	    1	      1	          [Loop@0x1e008 in func@0x1dfb4]	/lib64/libgomp.so.1	122888	18	0	29	0	0	0	0	0	0	0	0
+        49	       102	      7566	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        50	        78	    122445	    1	      1	          [Loop@0x1de40 in func@0x1de04]	/lib64/libgomp.so.1	122432	17	0	25	0	0	0	0	0	0	0	0
+        51	       102	      7595	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        52	       102	      7557	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        53	        78	    122441	    1	      1	          [Loop@0x1de40 in func@0x1de04]	/lib64/libgomp.so.1	122432	17	0	25	0	0	0	0	0	0	0	0
+        54	       102	      7541	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        55	       101	      7790	    1	      0	[Loop@0x401ca0 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7328,7880	477,160	7805	23	0	0	0	0	0	0	0	0
+        56	       102	      7613	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        57	        38	    122574	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        58	        36	    123119	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        59	       102	      7570	    1	      0	[Loop@0x401d70 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7536	94	7630	21	0	0	0	0	0	0	0	0
+        60	        77	    122478	    1	      1	          [Loop@0x1de20 in func@0x1de04]	/lib64/libgomp.so.1	122400,122464,122528	55,57,9	0	27	0	0	0	0	0	0	0	0
+        61	        15	    112588	    0	      1	                            func@0x1b6d4	/lib64/libgomp.so.1	112340	4988	0	5	0	0	0	0	0	0	0	0
+        62	        61	    113160	    1	      1	          [Loop@0x1b7cc in func@0x1b6d4]	/lib64/libgomp.so.1	112588,113160,113544,113712,113736,113904,114424,114616,114736,114920,114960,115072,115136,115216,115344,115480,115712,116640	568,377,147,20,167,513,186,117,177,39,111,55,71,124,85,221,927,683	0	6	0	0	0	0	0	0	0	0
+        63	        15	    113362	    0	      1	                            func@0x1b6d4	/lib64/libgomp.so.1	112340	4988	0	5	0	0	0	0	0	0	0	0
+        64	        15	    115065	    0	      1	                            func@0x1b6d4	/lib64/libgomp.so.1	112340	4988	0	5	0	0	0	0	0	0	0	0
+        65	        24	    122400	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        66	        65	    122432	    1	      1	          [Loop@0x1de20 in func@0x1de04]	/lib64/libgomp.so.1	122400,122464,122528	55,57,9	0	27	0	0	0	0	0	0	0	0
+        67	        24	    122434	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        68	        27	    122848	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        69	        68	    122888	    1	      1	          [Loop@0x1dfe0 in func@0x1dfb4]	/lib64/libgomp.so.1	122848,122888,122944,123032	36,37,85,12	0	31	0	0	0	0	0	0	0	0
+        70	        27	    122890	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        71	        35	    111728	    0	      1	                            func@0x1b364	/lib64/libgomp.so.1	111460	364	0	34	0	0	0	0	0	0	0	0
+        72	        35	    111785	    0	      1	                            func@0x1b364	/lib64/libgomp.so.1	111460	364	0	34	0	0	0	0	0	0	0	0
+        73	        36	    122848	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        74	        73	    122888	    1	      1	          [Loop@0x1dfe0 in func@0x1dfb4]	/lib64/libgomp.so.1	122848,122888,122944,123032	36,37,85,12	0	31	0	0	0	0	0	0	0	0
+        75	        36	    122890	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        76	        35	    111735	    0	      1	                            func@0x1b364	/lib64/libgomp.so.1	111460	364	0	34	0	0	0	0	0	0	0	0
+        77	        38	    122400	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        78	        77	    122432	    1	      1	          [Loop@0x1de20 in func@0x1de04]	/lib64/libgomp.so.1	122400,122464,122528	55,57,9	0	27	0	0	0	0	0	0	0	0
+        79	        38	    122434	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        80	        35	    111773	    0	      1	                            func@0x1b364	/lib64/libgomp.so.1	111460	364	0	34	0	0	0	0	0	0	0	0
+        81	        36	    122902	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        82	        36	    122897	    0	      1	                            func@0x1dfb4	/lib64/libgomp.so.1	122804	384	0	30	0	0	0	0	0	0	0	0
+        83	        38	    122445	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        84	        38	    122441	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        85	        38	    122478	    0	      1	                            func@0x1de04	/lib64/libgomp.so.1	122372	252	0	26	0	0	0	0	0	0	0	0
+        86	        11	      8520	    0	      0	                         initialize_grid	/home/pg61153/WA2/bin/jacobi	8416	469	0	16	0	0	0	0	0	0	0	0
+        87	        86	      8560	    1	      0	      [Loop@0x402148 in initialize_grid]	/home/pg61153/WA2/bin/jacobi	8520,8752,8816,8824	173,54,4,61	8693	18	0	0	0	0	0	0	0	0
+        88	        87	      8824	    1	      0	      [Loop@0x402170 in initialize_grid]	/home/pg61153/WA2/bin/jacobi	8560,8752,8816,8824	113,54,4,61	8673	17	0	0	0	0	0	0	0	0
+        89	        11	      8834	    0	      0	                         initialize_grid	/home/pg61153/WA2/bin/jacobi	8416	469	0	16	0	0	0	0	0	0	0	0
+        90	        13	      8328	    0	      0	                        run_base_stencil	/home/pg61153/WA2/bin/jacobi	8224	187	0	20	0	0	0	0	0	0	0	0
+        91	        13	      8376	    0	      0	                        run_base_stencil	/home/pg61153/WA2/bin/jacobi	8224	187	0	20	0	0	0	0	0	0	0	0
+        92	        22	      7216	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+        93	        92	      7328	    1	      0	[Loop@0x401c30 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7216,7880	643,160	7859	24	0	0	0	0	0	0	0	0
+        94	        93	      7536	    1	      0	[Loop@0x401ca0 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7328,7880	477,160	7805	23	0	0	0	0	0	0	0	0
+        95	        22	      7566	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+        96	        22	      7576	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+        97	        22	      7585	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+        98	        22	      7621	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+        99	        22	      7609	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       100	        40	      7216	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       101	       100	      7328	    1	      0	[Loop@0x401c30 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7216,7880	643,160	7859	24	0	0	0	0	0	0	0	0
+       102	       101	      7536	    1	      0	[Loop@0x401ca0 in run_base_stencil._omp_fn.0]	/home/pg61153/WA2/bin/jacobi	7328,7880	477,160	7805	23	0	0	0	0	0	0	0	0
+       103	        40	      7585	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       104	        40	      7547	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       105	        40	      7576	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       106	        40	      7617	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       107	        40	      7609	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       108	        40	      7621	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       109	        40	      7566	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       110	        40	      7595	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       111	        40	      7557	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       112	        40	      7541	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       113	        40	      7790	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       114	        40	      7613	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       115	        40	      7570	    0	      0	              run_base_stencil._omp_fn.0	/home/pg61153/WA2/bin/jacobi	6768	1283	0	22	0	0	0	0	0	0	0	0
+       116	        33	     33109	    0	      1	                            start_thread	/lib64/libpthread.so.0	32912	968	0	11	0	0	0	0	0	0	0	0
+       117	        33	     33145	    0	      1	                            start_thread	/lib64/libpthread.so.0	32912	968	0	11	0	0	0	0	0	0	0	0
+       118	         3	    144388	    0	      1	                       __libc_start_main	/lib64/libc.so.6	144288	446	0	8	0	0	0	0	0	0	0	0
+       119	         3	    144530	    0	      1	                       __libc_start_main	/lib64/libc.so.6	144288	446	0	8	0	0	0	0	0	0	0	0
+       120	         6	   1444763	    0	      1	            __memset_avx2_unaligned_erms	/lib64/libc.so.6	1444608	271	0	36	0	0	0	0	0	0	0	0
+       121	         6	   1444763	    0	      1	            __memset_avx2_unaligned_erms	/lib64/libc.so.6	1444608	271	0	36	0	0	0	0	0	0	0	0
+       122	         9	   1444763	    0	      1	            __memset_avx2_unaligned_erms	/lib64/libc.so.6	1444608	271	0	36	0	0	0	0	0	0	0	0
+       123	         9	   1444767	    0	      1	            __memset_avx2_unaligned_erms	/lib64/libc.so.6	1444608	271	0	36	0	0	0	0	0	0	0	0
+       124	        -1	         0	    0	      0	                [Unknown stack frame(s)]	n/a	0	0	0	42	0	0	0	0	0	0	0	0

@@ -1,0 +1,25 @@
+# started on Sat Jan  3 14:24:59 2026
+
+
+ Performance counter stats for 'make run PROG=jacobi-arm ARGS=68 68 68 100 THREADS=14':
+
+       207,436,421      instructions              #    0.44  insn per cycle         
+                                                  #    0.88  stalled cycles per insn  (2.23%)
+       466,295,372      cycles                                                        (14.46%)
+         1,529,920      branch-misses                                                 (24.76%)
+       154,492,100      cache-references                                              (49.81%)
+         2,924,002      cache-misses              #    1.893 % of all cache refs      (88.92%)
+       183,309,391      stalled-cycles-backend    #   39.31% backend cycles idle    
+        58,973,209      stalled-cycles-frontend   #   12.65% frontend cycles idle   
+        63,183,864      sve_inst_retired                                            
+                 0      sve_ld_gather_spec                                            (97.62%)
+                 0      sve_st_scatter_spec                                           (68.24%)
+                 0      sve_ldff_spec                                                 (40.89%)
+       115,933,677      sve_pred_spec                                                 (8.62%)
+
+       0.137320304 seconds time elapsed
+
+       0.178517000 seconds user
+       0.064005000 seconds sys
+
+

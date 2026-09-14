@@ -1,0 +1,217 @@
+g++ -std=c++17 -Wall -pedantic -fopenmp -D_ISOC23_SOURCE=0 -O3 -flto -march=znver2 -funroll-loops -o bin/jacobi-x86 src/jacobi-x86.cpp
+=== Run #1 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0074 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.1314 GFLOPS/s
+Est. Bandwidth: 249.0516 GB/s
+------------------------------------------
+
+=== Run #2 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0073 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.3693 GFLOPS/s
+Est. Bandwidth: 250.9541 GB/s
+------------------------------------------
+
+=== Run #3 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0074 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.0477 GFLOPS/s
+Est. Bandwidth: 248.3818 GB/s
+------------------------------------------
+
+=== Run #4 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0072 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.8909 GFLOPS/s
+Est. Bandwidth: 255.1269 GB/s
+------------------------------------------
+
+=== Run #5 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0073 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.6648 GFLOPS/s
+Est. Bandwidth: 253.3183 GB/s
+------------------------------------------
+
+=== Run #6 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0073 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.3376 GFLOPS/s
+Est. Bandwidth: 250.7011 GB/s
+------------------------------------------
+
+=== Run #7 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0074 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.0116 GFLOPS/s
+Est. Bandwidth: 248.0928 GB/s
+------------------------------------------
+
+=== Run #8 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0073 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.3074 GFLOPS/s
+Est. Bandwidth: 250.4595 GB/s
+------------------------------------------
+
+=== Run #9 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0073 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.4166 GFLOPS/s
+Est. Bandwidth: 251.3329 GB/s
+------------------------------------------
+
+=== Run #10 ===
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0072 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.8125 GFLOPS/s
+Est. Bandwidth: 254.4998 GB/s
+------------------------------------------
+
+All 10 runs completed. Outputs: out/jacobi_x86_68_68_68_100_16threads
+Starting measurements script...
+
+=== Jacobi Summary (IQR-filtered, median) ===
+Input dir: out/jacobi_x86_68_68_68_100_16threads
+Runs considered: 10
+Runs parsed: 10
+Outlier rule: Tukey IQR, k=1.5, applied on elapsed time
+Kept runs: 10 | Removed as outliers: 0
+
+Median Elapsed Time:   0.007300 s
+Median Performance:    31.353450 GFLOP/s
+Median Est. Bandwidth: 250.827600 GB/s
+
+Kept runs:
+  - jacobi_run_1.out: t=0.007400s, perf=31.131400 GFLOP/s, bw=249.051600 GB/s
+  - jacobi_run_10.out: t=0.007200s, perf=31.812500 GFLOP/s, bw=254.499800 GB/s
+  - jacobi_run_2.out: t=0.007300s, perf=31.369300 GFLOP/s, bw=250.954100 GB/s
+  - jacobi_run_3.out: t=0.007400s, perf=31.047700 GFLOP/s, bw=248.381800 GB/s
+  - jacobi_run_4.out: t=0.007200s, perf=31.890900 GFLOP/s, bw=255.126900 GB/s
+  - jacobi_run_5.out: t=0.007300s, perf=31.664800 GFLOP/s, bw=253.318300 GB/s
+  - jacobi_run_6.out: t=0.007300s, perf=31.337600 GFLOP/s, bw=250.701100 GB/s
+  - jacobi_run_7.out: t=0.007400s, perf=31.011600 GFLOP/s, bw=248.092800 GB/s
+  - jacobi_run_8.out: t=0.007300s, perf=31.307400 GFLOP/s, bw=250.459500 GB/s
+  - jacobi_run_9.out: t=0.007300s, perf=31.416600 GFLOP/s, bw=251.332900 GB/s
+
+Running jacobi with perf stat...
+EVENTS=instructions,cycles,branch-misses,cache-references,cache-misses,stalled-cycles-backend,stalled-cycles-frontend,amd_l3/l3_accesses/,amd_l3/l3_misses/,dram_channel_data_controller_0,dram_channel_data_controller_1,dram_channel_data_controller_2,dram_channel_data_controller_3,dram_channel_data_controller_4,dram_channel_data_controller_5,dram_channel_data_controller_6,dram_channel_data_controller_7
+Running bin/jacobi-x86 with OMP_NUM_THREADS=16
+OMP_NUM_THREADS=16 ./bin/jacobi-x86 68 68 68 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 68 x 68 x 68 (314432 points)
+Time Steps:      100
+Memory:          4.79785 MB
+OpenMP Threads:  16
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  0.0074 seconds
+Total FLOPs:   0.2300 GFLOPs
+Performance:   31.0864 GFLOPS/s
+Est. Bandwidth: 248.6910 GB/s
+------------------------------------------
+Perf stat measurement completed. Output: out/jacobi_x86_68_68_68_100_16threads/jacobi_perf_stat.out
+
+No METRICS set, skipping ncu measurement.

@@ -1,0 +1,189 @@
+1. FLAGS DE COMPILAÇÃO
+
+ALTERAÇÕES:
+    march=znver2: Gera código especificamente otimizado para a microarquitetura Zen 2 (AMD EPYC 7742).
+    funroll-loops: Desenrola loops automaticamente quando benéfico.
+
+2. CACHE BLOCKING
+
+ORIGINAL:
+    Iteração linear sobre todo o domínio:
+    for (size_t i = 1; i < nx - 1; ++i) {
+        for (size_t j = 1; j < ny - 1; ++j) {
+            for (size_t k = 1; k < nz - 1; ++k) {
+                kernel_compute_point(...);
+            }
+        }
+    }
+
+OTIMIZADO:
+    constexpr size_t BLOCK_I = 32;
+    constexpr size_t BLOCK_J = 32;
+    
+    for (size_t ii = 1; ii < nx - 1; ii += BLOCK_I) {
+        for (size_t jj = 1; jj < ny - 1; jj += BLOCK_J) {
+            const size_t i_end = std::min(ii + BLOCK_I, nx - 1);
+            const size_t j_end = std::min(jj + BLOCK_J, ny - 1);
+            
+            for (size_t i = ii; i < i_end; ++i) {
+                for (size_t j = jj; j < j_end; ++j) {
+                    // loop k vetorizado
+                }
+            }
+        }
+    }
+
+    O bloqueio de cache divide o domínio em blocos de 32×32 pontos nas dimensões
+    i e j. Cada bloco processa todos os k para esse subdomínio antes de avançar.
+    
+    -Reutilização de dados: Os dados vizinhos (n_east, n_west, n_north, n_south) de pontos adjacentes são reutilizados enquanto ainda estão em cache.
+    -Redução de cache misses
+    -Melhor localidade temporal
+
+3. RESTRICT POINTERS
+
+ORIGINAL:
+    double* read_grid_ptr = grid_a.data();
+    double* write_grid_ptr = grid_b.data();
+
+OTIMIZADO:
+    double* __restrict__ read_grid_ptr = grid_a.data();
+    double* __restrict__ write_grid_ptr = grid_b.data();
+
+    O qualificador __restrict__ indica ao compilador que os dois ponteiros
+    nunca apontam para a mesma região de memória (não há aliasing).
+    
+    - Permite ao compilador fazer otimizações mais agressivas
+    - Elimina loads redundantes: sem restrict, o compilador pode ter que recarregar dados após cada store, pois não sabe se o write_grid_ptr alterou dados que read_grid_ptr vai ler
+    - Melhora a vetorização
+    - Melhor scheduling
+
+4. PRÉ-CÁLCULO DE STRIDES
+
+ORIGINAL:
+    size_t current_idx = (i * ny * nz) + (j * nz) + k;
+
+OTIMIZADO:
+    const size_t stride_i = ny * nz;
+    const size_t stride_j = nz;
+    // ...
+    const size_t base_idx = i * stride_i + j * stride_j;
+    const size_t idx = base_idx + k;
+
+    -Reduz cálculos: ny * nz era calculado em cada iteração do loop k no código original. Agora é calculado uma vez antes dos loops.
+                     base_idx é calculado uma vez por cada combinação (i,j), e dentro do loop k apenas se soma k.
+
+    O objetivo é usar expressões de calculos mais simples, pois o processador é mais rápido a calcular diferentes tipos de expressões numéricas (adição, multiplicação, etc....)
+
+5. OPENMP COM COLLAPSE
+
+ORIGINAL:
+    #pragma omp parallel for schedule(static)
+    for (size_t i = 1; i < nx - 1; ++i) {
+        // loops j e k sequenciais dentro de cada thread
+
+OTIMIZADO:
+    #pragma omp parallel for collapse(2) schedule(static)
+    for (size_t ii = 1; ii < nx - 1; ii += BLOCK_I) {
+        for (size_t jj = 1; jj < ny - 1; jj += BLOCK_J) {
+            // processamento do bloco
+
+    PROBLEMA:
+    Com apenas o loop i paralelizado, para nx=256, teríamos 254 iterações
+    distribuídas por 128 threads = ~2 iterações por thread. Causa:
+        -Má distribuição e Overhead de sincronização significativo
+    
+    BENEFÍCIOS DO COLLAPSE(2):
+    Torna os dois loops externos numa única região paralela
+    Melhor granularidade de trabalho por thread
+    Melhor balanceamento de carga entre os 128 cores
+    Cada bloco é uma unidade de trabalho independente
+    
+    SCHEDULE(STATIC):
+    Baixo overhead de scheduling
+
+6. VETORIZAÇÃO SIMD
+
+ORIGINAL:
+    Função separada kernel_compute_point() chamada em cada iteração:
+    inline void kernel_compute_point(...) {
+        // cálculos
+    }
+
+OTIMIZADO:
+    #pragma omp simd
+    for (size_t k = 1; k < nz - 1; ++k) {
+        const size_t idx = base_idx + k;
+        const double self = read_grid_ptr[idx];
+        const double n_north = read_grid_ptr[idx + stride_j];
+        // ... outros vizinhos
+        const double neighbor_sum = n_north + n_south + n_east + n_west + n_up + n_down;
+        write_grid_ptr[idx] = self + C * (neighbor_sum - 6.0 * self);
+    }
+
+    ALTERAÇÕES:
+    1. Chamadas de função: O código da função kernel_compute_point foi integrado diretamente no loop. Isto elimina overhead de chamada de função e permite ao compilador ver todo o contexto para otimização.
+    
+    2. #pragma omp simd: Instrução explícita ao compilador para vetorizar o loop k. Os dados são acedidos consecutivamente e não existem dependências nas iterações do loop.
+    
+    3. DIMENSÃO K COMO LOOP INTERNO: Em C/C++, arrays multidimensionais são armazenados em "row-major order", ou seja, a última dimensão varia mais rapidamente na memória.
+       Na memória física, os elementos estão assim:
+       Endereço:  0    1    2    3    4    5    6    7    ...
+       Elemento: [0,0,0][0,0,1][0,0,2][0,0,3][0,1,0][0,1,1][0,1,2][0,1,3]...
+       
+       Logo, K deve ser o loop interno:
+       
+       Quando iteramos k, acedemos a posições consecutivas:
+           grid[i][j][0], grid[i][j][1], grid[i][j][2], grid[i][j][3]...
+       
+       BENEFÍCIOS PARA VETORIZAÇÃO:
+       O AVX2 pode carregar 4 doubles de uma só vez, MAS apenas se estiverem em endereços consecutivos.
+
+7. INICIALIZAÇÃO NUMA-AWARE (FIRST-TOUCH POLICY)
+
+ORIGINAL:
+    void initialize_grid(std::vector<double>& grid, ...) {
+        for (size_t i = 0; i < nx; ++i) {
+            for (size_t j = 0; j < ny; ++j) {
+                for (size_t k = 0; k < nz; ++k) {
+                    // inicialização sequencial
+
+OTIMIZADO:
+    void initialize_grid(std::vector<double>& grid, ...) {
+        #pragma omp parallel for collapse(2) schedule(static)
+        for (size_t i = 0; i < nx; ++i) {
+            for (size_t j = 0; j < ny; ++j) {
+                for (size_t k = 0; k < nz; ++k) {
+                    // inicialização paralela
+
+JUSTIFICAÇÃO:
+    O AMD EPYC 7742 dual-socket é um sistema NUMA (Non-Uniform Memory Access) com 8 nós NUMA por socket (16 total em dual-socket).
+    
+    FIRST-TOUCH POLICY:
+    No Linux, as páginas de memória são alocadas fisicamente no nó NUMA, da thread que primeiro escreve nelas (first touch).
+    
+    PROBLEMA DO ORIGINAL:
+    Inicialização sequencial = todas as páginas alocadas no nó NUMA 0.
+    Durante a computação paralela, threads noutros nós NUMA acedem a, memória remota, com latência maior e largura de banda reduzida.
+    
+    BENEFÍCIOS DA INICIALIZAÇÃO PARALELA:
+    Cada thread inicializa a sua porção dos dados
+    As páginas são alocadas no nó NUMA local de cada thread
+    Durante run_base_stencil, as mesmas threads acedem aos mesmos dados
+    Acessos locais: menor latência, maior largura de banda
+    (Ainda tem maior importância esta implementação pois é ainda um processador que utiliza multi-socket.)
+
+8. VARIÁVEIS CONSTANTES E QUALIFICADORES
+
+ORIGINAL:
+    double self = read_grid_ptr[current_idx];
+    double n_north = read_grid_ptr[current_idx + nz];
+    // etc.
+
+OTIMIZADO:
+    const double self = read_grid_ptr[idx];
+    const double n_north = read_grid_ptr[idx + stride_j];
+    // etc.
+
+JUSTIFICAÇÃO:
+    • const: Indica ao compilador que estas variáveis não serão modificadas, o que permite melhores otimizações por parte do compilador.

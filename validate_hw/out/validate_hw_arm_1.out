@@ -1,0 +1,296 @@
+====================================
+ Deucalion Hardware Validation
+ Partition: arm
+ Host: cna1069.deucalion.macc.fccn.pt
+ Date: Thu  4 Dec 00:28:29 WET 2025
+===================================
+
+== Loading modules ==
+Loading module: GCC/13.3.0
+Loading module: numactl/2.0.19-GCCcore-14.2.0
+Loading module: OpenBLAS/0.3.27-GCC-13.3.0
+Loading module: OpenMPI/5.0.3-GCC-13.3.0
+
+== lscpu ==
+Architecture:        aarch64
+Byte Order:          Little Endian
+CPU(s):              48
+On-line CPU(s) list: 0-47
+Thread(s) per core:  1
+Core(s) per cluster: 12
+Socket(s):           -
+Cluster(s):          4
+NUMA node(s):        4
+Vendor ID:           FUJITSU
+Model:               0
+Model name:          A64FX
+Stepping:            0x1
+BogoMIPS:            200.00
+NUMA node0 CPU(s):   0-11
+NUMA node1 CPU(s):   12-23
+NUMA node2 CPU(s):   24-35
+NUMA node3 CPU(s):   36-47
+Flags:               fp asimd evtstrm sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm fcma dcpop sve
+
+== /proc/cpuinfo (first 27 lines) ==
+processor	: 0
+BogoMIPS	: 200.00
+Features	: fp asimd evtstrm sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm fcma dcpop sve
+CPU implementer	: 0x46
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0x001
+CPU revision	: 0
+
+processor	: 1
+BogoMIPS	: 200.00
+Features	: fp asimd evtstrm sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm fcma dcpop sve
+CPU implementer	: 0x46
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0x001
+CPU revision	: 0
+
+processor	: 2
+BogoMIPS	: 200.00
+Features	: fp asimd evtstrm sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm fcma dcpop sve
+CPU implementer	: 0x46
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0x001
+CPU revision	: 0
+
+
+== numactl --hardware ==
+available: 4 nodes (0-3)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11
+node 0 size: 7629 MB
+node 0 free: 6751 MB
+node 1 cpus: 12 13 14 15 16 17 18 19 20 21 22 23
+node 1 size: 8176 MB
+node 1 free: 7576 MB
+node 2 cpus: 24 25 26 27 28 29 30 31 32 33 34 35
+node 2 size: 8176 MB
+node 2 free: 7382 MB
+node 3 cpus: 36 37 38 39 40 41 42 43 44 45 46 47
+node 3 size: 8158 MB
+node 3 free: 7809 MB
+node distances:
+node   0   1   2   3 
+  0:  10  20  30  30 
+  1:  20  10  30  30 
+  2:  30  30  10  20 
+  3:  30  30  20  10 
+
+== /proc/meminfo ==
+MemTotal:       32911424 kB
+MemFree:        30228736 kB
+MemAvailable:   30198528 kB
+Buffers:            9792 kB
+Cached:           195136 kB
+SwapCached:        16448 kB
+Active:           249792 kB
+Inactive:         155200 kB
+Active(anon):     171392 kB
+Inactive(anon):   130304 kB
+Active(file):      78400 kB
+Inactive(file):    24896 kB
+Unevictable:         192 kB
+Mlocked:             192 kB
+SwapTotal:      16252864 kB
+SwapFree:       15466432 kB
+Dirty:               768 kB
+Writeback:             0 kB
+AnonPages:        192256 kB
+Mapped:           139392 kB
+Shmem:            100992 kB
+KReclaimable:      61632 kB
+Slab:             757888 kB
+SReclaimable:      61632 kB
+SUnreclaim:       696256 kB
+KernelStack:       74624 kB
+PageTables:         9920 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    32708544 kB
+Committed_AS:    1664192 kB
+VmallocTotal:   133009506240 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+Percpu:            95232 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+
+== dmidecode --type memory ==
+# dmidecode 3.2
+/sys/firmware/dmi/tables/smbios_entry_point: Permission denied
+# No SMBIOS nor DMI entry point found, sorry.
+
+== GPU info (if present) ==
+No nvidia-smi found (probably CPU-only node)
+
+== STREAM-like bandwidth benchmark ==
+gcc -O3 -fopenmp -march=native -DNTIMES=20 -DSTREAM_ARRAY_SIZE=10240000  -o bin/stream_1Kx10M  src/stream_bench.c
+gcc -O3 -fopenmp -march=native -DNTIMES=20 -DSTREAM_ARRAY_SIZE=102400000 -o bin/stream_1Kx100M src/stream_bench.c
+
+OMP_NUM_THREADS set to 48
+Running: ./bin/stream_1Kx10M (this may take a while)...
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 10240000 (elements), Offset = 0 (elements)
+Memory per array = 78.1 MiB (= 0.1 GiB).
+Total memory required = 234.4 MiB (= 0.2 GiB).
+Each kernel will be executed 20 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 48
+Number of Threads counted = 48
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 912 microseconds.
+   (= 912 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:          234058.2     0.000970     0.000700     0.001834
+Scale:         236068.3     0.000938     0.000694     0.001690
+Add:           254140.1     0.001199     0.000967     0.002114
+Triad:         254391.0     0.001192     0.000966     0.002264
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+
+OMP_NUM_THREADS set to 48
+Running: ./bin/stream_1Kx100M (this may take a while)...
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 102400000 (elements), Offset = 0 (elements)
+Memory per array = 781.2 MiB (= 0.8 GiB).
+Total memory required = 2343.8 MiB (= 2.3 GiB).
+Each kernel will be executed 20 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 48
+Number of Threads counted = 48
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 5587 microseconds.
+   (= 5587 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:          228220.5     0.008061     0.007179     0.008982
+Scale:         234122.0     0.007745     0.006998     0.008744
+Add:           238764.0     0.010755     0.010293     0.012447
+Triad:         248043.0     0.010558     0.009908     0.011461
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+
+== FLOPS mini-benchmark ==
+gcc -O3 -fopenmp -march=native -o bin/flops_bench src/flops_bench.c
+Running FLOPS mini-benchmark...
+FLOPS benchmark:
+  iterations     : 50000000000
+  threads        : 48
+  time           : 19.046 s
+  approx GFLOP/s : 21.00
+
+== HPL benchmark ==
+Copying hpl-files/HPL-arm.dat to hpl-2.3/bin/arm/HPL.dat
+HPL_N_TASKS set to 48
+Running HPL benchmark (this may take a while)...
+================================================================================
+HPLinpack 2.3  --  High-Performance Linpack benchmark  --   December 2, 2018
+Written by A. Petitet and R. Clint Whaley,  Innovative Computing Laboratory, UTK
+Modified by Piotr Luszczek, Innovative Computing Laboratory, UTK
+Modified by Julien Langou, University of Colorado Denver
+================================================================================
+
+An explanation of the input/output parameters follows:
+T/V    : Wall time / encoded variant.
+N      : The order of the coefficient matrix A.
+NB     : The partitioning blocking factor.
+P      : The number of process rows.
+Q      : The number of process columns.
+Time   : Time in seconds to solve the linear system.
+Gflops : Rate of execution for solving the linear system.
+
+The following parameter values will be used:
+
+N      :   40000 
+NB     :     256 
+PMAP   : Row-major process mapping
+P      :       6 
+Q      :       8 
+PFACT  :   Right 
+NBMIN  :       4 
+NDIV   :       2 
+RFACT  :   Right 
+BCAST  :  1ringM 
+DEPTH  :       1 
+SWAP   : Mix (threshold = 64)
+L1     : transposed form
+U      : transposed form
+EQUIL  : yes
+ALIGN  : 8 double precision words
+
+--------------------------------------------------------------------------------
+
+- The matrix A is randomly generated for each test.
+- The following scaled residual check will be computed:
+      ||Ax-b||_oo / ( eps * ( || x ||_oo * || A ||_oo + || b ||_oo ) * N )
+- The relative machine precision (eps) is taken to be               1.110223e-16
+- Computational tests pass if scaled residuals are less than                16.0
+
+================================================================================
+T/V                N    NB     P     Q               Time                 Gflops
+--------------------------------------------------------------------------------
+WR11R2R4       40000   256     6     8            1924.36             2.2173e+01
+HPL_pdgesv() start time Thu Dec  4 00:29:04 2025
+
+HPL_pdgesv() end time   Thu Dec  4 01:01:08 2025
+
+--------------------------------------------------------------------------------
+||Ax-b||_oo/(eps*(||A||_oo*||x||_oo+||b||_oo)*N)=   2.63312307e-03 ...... PASSED
+================================================================================
+
+Finished      1 tests with the following results:
+              1 tests completed and passed residual checks,
+              0 tests completed and failed residual checks,
+              0 tests skipped because of illegal input values.
+--------------------------------------------------------------------------------
+
+End of Tests.
+================================================================================
+
+Hardware validation finished.

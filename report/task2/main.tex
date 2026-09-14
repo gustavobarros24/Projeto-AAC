@@ -1,0 +1,472 @@
+% !TEX project = xelatex
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage{packages}
+\input{macros}
+
+\pagenumbering{arabic}
+
+\begin{document}
+
+\title{Advanced Computing Architectures\\
+       \Large Work Assignment 2 (2025/26)}
+
+\author{
+    \IEEEauthorblockN{André Miranda}
+    \IEEEauthorblockA{MEI, PG60238}
+    \and
+    \IEEEauthorblockN{Gustavo Barros}
+    \IEEEauthorblockA{MEI, PG61527}
+    \and
+    \IEEEauthorblockN{Miguel Carvalho}
+    \IEEEauthorblockA{MEI, PG61153}
+}
+
+\maketitle
+
+\begin{abstract}
+Performance study of a three-dimensional Jacobi stencil on the Deucalion
+high-performance computing system. The analysis covers the ARM A64FX,
+AMD EPYC 7742, and NVIDIA A100 GPU architectures, focusing on how cache
+hierarchy, memory bandwidth, and execution models affect performance. By
+selecting problem sizes that target specific cache levels, the study evaluates
+the transition between compute-bound and memory-bound execution regimes and
+provides insight into stencil performance across heterogeneous platforms.
+\end{abstract}
+
+\begin{IEEEkeywords}
+HPC, Deucalion, Jacobi Stencil, Cache Hierarchy, Roofline Model,
+A64FX, AMD EPYC, NVIDIA A100, OpenMP, MPI, CUDA, SYCL
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Understanding the interaction between application memory access patterns and
+modern hardware architectures is essential for achieving high performance on
+contemporary HPC systems. Structured grid computations, such as stencil-based
+methods, are widely used in scientific simulations and serve as representative
+benchmarks for studying memory behavior and data movement costs.
+
+This work focuses on the performance analysis of a three-dimensional Jacobi
+stencil executed on the Deucalion supercomputer, targeting three distinct
+computing platforms: the ARM-based Fujitsu A64FX, the x86-based AMD EPYC 7742,
+and the NVIDIA A100 GPU. These architectures exhibit markedly different execution
+models, cache hierarchies, and memory subsystems, providing a suitable basis for
+comparative performance analysis.
+
+The study employs carefully selected problem sizes that map to specific levels
+of the memory hierarchy, enabling controlled evaluation of cache and memory
+effects. For the GPU partition, the Jacobi kernel is implemented using CUDA and
+SYCL, allowing explicit exploitation of the device memory hierarchy and parallel
+execution model. Hardware performance counters are used across all platforms to
+characterize execution behavior, while a unified validation framework ensures
+numerical correctness prior to performance measurement, enabling consistent
+analysis and comparison of computational behavior across the different
+architectures.
+
+Through this approach, the work aims to characterize how architectural features
+influence stencil performance and to relate observed behavior to theoretical
+roofline bounds across heterogeneous computing platforms.
+
+\section{Jacobi Algorithm Description}
+
+The Jacobi method is an iterative stencil-based algorithm commonly used for
+solving partial differential equations arising in scientific computing,
+including heat diffusion and Poisson problems. In this work, a three-dimensional
+Jacobi stencil is employed as a representative memory-bound kernel for
+performance characterization on modern CPU architectures.
+
+The implemented kernel operates on a three-dimensional Cartesian grid and
+updates each interior point as a weighted combination of its own value and its
+six direct neighbours along the Cartesian axes. For each grid point
+$(i,j,k)$, the update rule can be expressed as:
+\begin{equation*}
+\begin{aligned}
+A^{(t+1)}_{i,j,k} =\;& A^{(t)}_{i,j,k}
++ C \Big(A^{(t)}_{i+1,j,k} + A^{(t)}_{i-1,j,k} + A^{(t)}_{i,j+1,k} \\
+&+ A^{(t)}_{i,j-1,k} + A^{(t)}_{i,j,k+1} + A^{(t)}_{i,j,k-1} - 6A^{(t)}_{i,j,k}
+\Big)
+\end{aligned}
+\end{equation*}
+
+where $C$ is a constant coefficient and $A^{(t)}$ and $A^{(t+1)}$ represent the
+input and output grids at successive iterations.
+
+Each iteration performs a fixed amount of computation per grid point: six
+neighbor loads, one self-load, one store, and a small number of floating-point
+operations. As a result, the arithmetic intensity of the kernel is low, and its
+performance is primarily constrained by memory bandwidth rather than compute
+throughput.
+
+The algorithm is implemented using two separate arrays (ping-pong buffers) to
+avoid read-write hazards, with boundary points excluded from updates. The
+computation follows a regular, unit-stride memory access pattern in the innermost
+dimension, making it well suited for analyzing cache behavior, data reuse, and
+memory bandwidth effects across different levels of the memory hierarchy.
+
+Because the stencil accesses a fixed neighborhood per grid point and exhibits
+predictable spatial locality, it provides a controlled and repeatable workload
+for evaluating cache efficiency, bandwidth saturation, and architectural
+scaling effects across the ARM, x86 and GPU platforms studied in this work.
+
+\section{Performance Counters (Task~2.1)}
+
+This section describes the hardware performance counters selected to characterize
+the execution of the 3D Jacobi stencil across the ARM (A64FX), x86 (AMD EPYC),
+and GPU (NVIDIA A100) partitions. The goal is to identify a consistent and
+representative set of metrics that captures computational intensity, memory
+behavior, and execution efficiency, while remaining comparable across
+architectures.
+
+All counters were identified through platform-specific tooling
+(\texttt{perf}, \texttt{PAPI}, and \texttt{ncu}), with the complete listings
+available in the project repository under the \texttt{counters/} directory.
+
+\subsection{Common Counters}
+
+A core subset of counters is available on all platforms and forms the basis for
+cross-architecture comparison.
+
+\paragraph{Execution and Control}
+\begin{itemize}
+    \item \texttt{instructions}, \texttt{cycles}
+    \item \texttt{branch-misses}
+    \item \texttt{stalled-cycles-frontend}, \texttt{stalled-cycles-backend}
+\end{itemize}
+
+These counters quantify instruction throughput and pipeline efficiency, enabling
+identification of front-end or back-end bottlenecks. For the Jacobi stencil,
+backend stalls typically dominate due to memory access latency.
+
+\paragraph{Memory Behavior}
+\begin{itemize}
+    \item \texttt{cache-references}
+    \item \texttt{cache-misses}
+    \item L1 and last-level cache accesses and misses
+\end{itemize}
+
+These events capture the spatial and temporal locality of the stencil computation,
+which repeatedly accesses neighboring grid points and, therefore, stresses the
+memory hierarchy.
+
+\paragraph{Derived Metrics}
+From the above counters, the following quantities are derived:
+\begin{itemize}
+    \item Instructions per cycle (IPC)
+    \item Cache miss ratios
+    \item Estimated memory bandwidth
+\end{itemize}
+
+These derived metrics form the basis for roofline analysis and allow comparison
+between platforms with different microarchitectural characteristics.
+
+\subsection{Architecture-Specific Counters}
+
+\subsubsection{AMD EPYC (x86)}
+
+The x86 platform exposes detailed core and uncore counters, enabling fine-grained
+analysis of memory behavior and instruction execution. The most relevant events
+include:
+
+\begin{itemize}
+    \item \texttt{mem\_load\_retired.*}, \texttt{mem\_store\_retired.*}
+    \item \texttt{l2\_lines\_in}, \texttt{llc\_misses}
+    \item \texttt{uncore\_imc\_reads}, \texttt{uncore\_imc\_writes}
+    \item \texttt{fp\_arith\_inst\_retired.*}
+\end{itemize}
+
+These counters allow quantification of memory bandwidth consumption and floating-point
+instruction throughput, both critical for assessing Jacobi performance.
+
+\subsubsection{ARM (Fujitsu A64FX)}
+
+Performance monitoring emphasizes vector execution and memory access patterns
+through SVE-aware counters:
+
+\begin{itemize}
+    \item \texttt{sve\_inst\_spec}, \texttt{fp\_spec}
+    \item \texttt{l1d\_cache\_refill}, \texttt{l2d\_cache\_refill}
+    \item \texttt{bus\_access}
+\end{itemize}
+
+These counters capture the efficiency of wide-vector execution and the cost of
+memory movement, both of which are critical for stencil-based workloads.
+
+\subsubsection{GPU (NVIDIA A100)}
+
+GPU metrics were obtained using \texttt{ncu} and focus on streaming multiprocessor
+activity and memory throughput:
+
+\begin{itemize}
+    \item \texttt{sm\_\_inst\_executed}, \texttt{sm\_\_cycles\_active}
+    \item \texttt{smsp\_\_inst\_executed\_pipe\_fp32/64}
+    \item \texttt{dram\_\_bytes\_read}, \texttt{dram\_\_bytes\_write}
+    \item \texttt{sm\_\_warps\_active}
+\end{itemize}
+
+These metrics enable identification of compute saturation versus memory-bound
+behavior on the GPU, directly supporting roofline-based analysis.
+
+\subsection{Summary}
+
+The selected counter set provides a consistent and sufficiently expressive basis
+for evaluating the Jacobi stencil across heterogeneous architectures. By focusing
+on instruction throughput, memory traffic, and execution efficiency, the chosen
+metrics enable meaningful cross-platform comparison while remaining compact
+enough to support reproducible experimentation.
+
+It should be noted that, although a wide range of partition-specific performance
+counters is exposed by the hardware and reported by tools such as \texttt{perf}
+and \texttt{PAPI}, not all of these counters were accessible on the Deucalion
+system during experimentation. This is likely due to system-level restrictions
+on low-level event access. For completeness, the relevant counters are still
+documented in this section, while the performance analysis relies only on
+metrics that were consistently available across runs.
+
+\section{Optimization of Jacobi (task 2.3)}
+The optimizations implemented in the Jacobi method aimed to improve bandwidth utilization and maximize parallelism on both processors. Following an initial general optimization, we observed that applying processor-specific optimizations would be more effective, given their distinct architectures and advantages. 
+
+To improve temporal locality, Cache Blocking (Tiling) was applied, utilizing block sizes tuned to the L2 cache ($32\times32$ for x86 and $16\times16$ for ARM). Parallelization was achieved using OpenMP to fully leverage the high thread count. Additionally, a First-Touch initialization strategy was adopted to align with the NUMA architecture, ensuring that memory pages are physically allocated on the local node of the processing thread, as local memory access is significantly more efficient than remote access. SIMD vectorization was also utilized to exploit AVX2 and SVE512 instructions.
+
+Further optimizations included loop unrolling and stride pre-calculation. Finally, specific compiler flags were added: O3 flto for both; march=znver2 funroll-loops for x86; and march=armv8.2-a+sve msve-vector-bits=512 for ARM. They were used to ensure the compiler performed the most appropriate optimizations.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{llrr}
+\hline
+Otimization & Partition & GFLOPS/s & Bandwidth (GB/s)\\
+\hline
+jacobi-original & arm & $\sim$48.82 & $\sim$390.58 \\
+                & x86 &  $\sim$8.45 &  $\sim$67.59 \\
+jacobi-openmp   & arm & $\sim$58.16 & $\sim$465.30 \\
+                & x86 & $\sim$10.05 &  $\sim$80.41 \\
+jacobi-arm      & arm & $\sim$97.58 & $\sim$780.63 \\
+jacobi-x86      & x86 & $\sim$13.03 & $\sim$104.22 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Selection of Jacobi Parameters Based on Cache Hierarchy (Task~2.4)}
+
+As established in Task~1.1, the ARM and x86 partitions of the Deucalion system
+exhibit significantly different cache hierarchies in terms of capacity, sharing
+granularity, and bandwidth. In addition, Task~1.4 defined a methodology for
+evaluating memory effects by varying problem sizes to target specific cache
+levels. Building on these observations, the Jacobi benchmark parameters were
+selected to ensure that the working set size maps predictably to each level of
+the memory hierarchy.
+
+The implemented kernel is a three-dimensional Jacobi stencil. Each iteration
+updates a 3D grid using a 7-point stencil and requires two full arrays
+(input and output). The resulting working set size is therefore approximated as
+\[
+\text{Working Set} \approx 2 \times N_x \times N_y \times N_z \times 8 \;\text{bytes}
+\]
+
+where double-precision floating-point values are used. To avoid cache thrashing
+while still exposing memory effects, problem sizes were chosen to occupy at most
+70--80\% of the effective cache capacity at each level.
+
+\subsection{ARM Partition (Fujitsu A64FX)}
+
+The A64FX processor provides 64~KiB of private L1 data cache per core and a
+shared 8~MiB L2 cache per CMG. Based on the cache sizes identified in Task~1.1,
+the following problem sizes were selected to target L1, L2, and main-memory
+behaviour:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrcr}
+\hline
+Level & Capacity & Grid $(N_x\!\times\!N_y\!\times\!N_z)$ & Working Set \\
+\hline
+L1   &    48\,KiB & $12 \times 12 \times 12$    &        27.0\,KiB \\
+L2   &     6\,MiB & $68 \times 68 \times 68$    &   $\sim$4.8\,MiB \\
+HBM  & $>$32\,MiB & $256 \times 256 \times 256$ &       256.0\,MiB \\
+     &            & $512 \times 512 \times 512$ &         2.0\,GiB \\
+\hline
+\end{tabular}
+\end{center}
+
+These configurations allow isolation of core-level behaviour, cache-resident
+execution within a CMG, and finally, memory-bandwidth-dominated execution.
+
+\subsection{x86 Partition (AMD EPYC 7742)}
+
+The AMD EPYC 7742 architecture features private L1 and L2 caches per core and a
+shared 32~MiB L3 cache per CCD. To reflect this hierarchy and the measurements
+previously reported, problem sizes were chosen such that the working set fits
+within a single cache level whenever possible.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrcr}
+\hline
+Level & Capacity & Grid $(N_x\!\times\!N_y\!\times\!N_z)$ & Working Set \\
+\hline
+L1   &    24\,KiB & $10 \times 10 \times 10$    &  $\sim$15.6\,KiB \\
+L2   &   384\,KiB & $26 \times 26 \times 26$    & $\sim$274.6\,KiB \\
+L3   &    24\,MiB & $104 \times 104 \times 104$ &  $\sim$17.2\,MiB \\
+DRAM & $>$64\,MiB & $256 \times 256 \times 256$ &       256.0\,MiB \\
+     &            & $512 \times 512 \times 512$ &         2.0\,GiB \\
+\hline
+\end{tabular}
+\end{center}
+
+These configurations enable controlled observation of transitions between
+compute-bound, cache-bound, and memory-bound execution regimes, providing a
+consistent basis for the roofline analysis presented in the following sections.
+
+\subsection{Validation Methodology}
+
+To ensure correctness of the implementation, a dedicated validation procedure was
+also developed. The numerical output of the optimized Jacobi kernel is compared
+against a reference implementation to verify correctness across all tested problem
+sizes. This validation logic is implemented in \texttt{tests/test\_jacobi.cpp} at
+the project repository, and execution is automated through the \texttt{check}
+target provided in the project \texttt{Makefile}. This guarantees functional
+correctness prior to performance evaluation and ensures that all reported results
+are derived from numerically validated executions.
+
+\section{Updated Roofline Plots and Analysis (Task~2.5)}
+
+This section presents updated roofline plots for the 3D Jacobi stencil on the
+AMD EPYC 7742 and Fujitsu A64FX architectures, incorporating measured datapoints
+obtained using hardware performance counters. The datapoints correspond to the
+problem sizes defined in Task~2.4 and are overlaid on the theoretical
+roofline models for each platform.
+
+Across both architectures, the smallest cache-resident configurations achieve
+lower effective bandwidth than the corresponding cache ceilings. Although these
+datasets fit within cache, the limited problem size does not provide sufficient
+parallel work to fully utilize execution resources and memory pipelines.
+Consequently, peak cache bandwidth is not reached in this regime.
+
+As the problem size increases and the working set exceeds cache capacity, the
+Jacobi kernel transitions toward a memory-bound regime dominated by sustained
+main-memory accesses. In this regime, increased concurrency and data movement
+lead to higher effective bandwidth, and the measured performance approaches the
+sloped, memory-bound region of the roofline model.
+
+It is also worth noting that the arithmetic intensity of the Jacobi stencil
+remains approximately constant for all tested problem sizes, as the computational
+pattern and memory accesses per grid point do not change. Consequently, the
+observed performance differences are primarily driven by the ability to
+sustain higher memory bandwidth rather than changes in computational intensity.
+
+\begin{figure}[hpbt]
+    \centering
+    \includegraphics[width=\columnwidth]{img/roofline-x86.png}
+    \caption{Roofline model for the AMD EPYC 7742 with measured Jacobi datapoints.}
+    \label{fig:roofline-x86}
+\end{figure}
+
+\begin{figure}[hpbt]
+    \centering
+    \includegraphics[width=\columnwidth]{img/roofline-arm.png}
+    \caption{Roofline model for the Fujitsu A64FX with measured Jacobi datapoints.}
+    \label{fig:roofline-arm}
+\end{figure}
+
+\section{Porting to GPU using CUDA (Task~2.6)}
+The best-performing CPU implementation of the 3D Jacobi stencil was ported to the NVIDIA A100 GPU using CUDA. The GPU version preserves the same numerical algorithm, boundary conditions and validation methodology used on the ARM and x86 platforms, ensuring correctness and comparability of results across architectures.
+
+\subsection{CUDA Implementation and Optimisations}
+The GPU implementation follows a data-parallel execution model in which each
+CUDA thread updates a single interior grid point. A three-dimensional grid of
+thread blocks is used to naturally map the computational domain to the GPU
+execution hierarchy. Each thread loads the six neighboring values required by
+the stencil from global memory and writes the updated value to a separate output
+array, using a ping-pong buffering scheme to avoid read–write hazards.
+
+Some optimisations were applied to adequately exploit the GPU architecture. Memory accesses are combined due to the contiguous layout of the grid in the innermost dimension. The use of \texttt{\_\_restrict\_\_} qualifiers allows the compiler to assume non-aliasing memory accesses, improving instruction scheduling. Kernel launches are asynchronous and execution time is measured using CUDA events to obtain accurate device-side timings.
+
+Alternative implementations using shared memory tiling were also explored. However, these versions consistently exhibited worse results than the global-memory-only implementation. This behavior can be explained by the low arithmetic intensity of the Jacobi stencil, in where each grid point performs a small number of floating-point operations relative to the volume of data accessed.
+As a result, the kernel is strongly memory-bandwidth bound.
+
+\subsection{Performance Results}
+
+Performance measurements were conducted on the GPU partition of the Deucalion system using the same problem size selection strategy employed for the CPU platforms. The tested configurations correspond to increasing working set sizes, transitioning from cache-resident execution to memory-bandwidth-dominated regimes.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrcr}
+\hline
+Grid $(N_x\!\times\!N_y\!\times\!N_z)$ & Performance & Bandwidth\\
+\hline
+$10 \times 10 \times 10$    &   0.0018 GFLOPS/s & 0.0143 GB/s\\
+$68 \times 68 \times 68$    &    2.0477 GFLOPS/s & 16.3817 GB/s\\
+$1024 \times 1024 \times 1024$ &     43.8185 GFLOPS/s  &  350.5477 GB/s  \\
+\hline
+\end{tabular}
+\end{center}
+
+As expected, performance improves with larger problem sizes. Bigger grids keep the GPU busier and reduce the relative cost of kernel launches, letting it make better use of memory-level parallelism. For the largest dataset, performance is mostly limited by global memory bandwidth, which makes sense given the Jacobi stencil's low arithmetic intensity.
+
+\section{Jacobi SYCL}
+To test the algorithm on heterogeneous hardware, we developed a SYCL version based on an OpenMP-optimized implementation of the Jacobi algorithm.The objective was to preserve the parallelism established in the OpenMP version within the SYCL implementation. To achieve this, we adapted the kernel function to operate within a parallel\_for construct. To facilitate portability, we opted for malloc\_shared, which significantly simplifies memory management between the CPU and GPU. Additionally, two queues were initialized: one for the GPU and another for the CPU.
+
+Finally, we implemented domain decomposition controlled by a new runtime variable. This variable defines the percentage of the workload assigned to the GPU, which greatly facilitated the result acquisition process.
+    \includegraphics[width=\columnwidth]{img/sycl_time_execution_gprah.png}
+
+For performance analysis, we used perf and nsys to conduct measurements and analyze the results. We decided to use a 50\% workload distribution between the CPU and GPU to provide both with the same processing margin and identify which component was creating a bottleneck.
+
+In perf, we observed a massive number of page faults. We also noted that the main thread (responsible for distributing work to the CPU and GPU) spent a significant amount of time in a waiting state, which likely indicates synchronization latency between the CPU and GPU.
+
+Nsight Systems confirmed the unified memory issues and synchronization problems that are slowing down the program. The timeline reveals several gaps where the GPU is not being fed, essentially meaning it was waiting for the CPU. It also shows that the futex function consumed a considerable amount of time; this function is used for thread locking and synchronization. Furthermore, it is worth noting that "e: [CUDA memcpy Unified Host-to-Device]" appears with a significant duration. This means the system spends a substantial amount of time moving data between the CPU and GPU, which explains the high volume of page faults detected in perf.
+
+The main optimization that could be implemented would be replacing malloc\_shared with malloc\_device, which would likely require a significant code refactor.
+
+\section{Performance, Scalability and Energy Analysis (Task~2.9)}
+
+The optimized 3D Jacobi stencil remains a strongly memory-bound kernel on all tested platforms. Each grid point update performs few floating-point operations relative to the volume of data accessed, so performance is primarily determined by cache efficiency, memory bandwidth, and the ability of each architecture to hide memory latency rather than by peak compute capability.
+
+\subsection{CPU Architectures: ARM A64FX vs AMD EPYC 7742}
+On the CPU partitions, performance scaling reflects differences in cache hierarchy and memory design. The Fujitsu A64FX benefits from its high-bandwidth HBM and relatively flat memory hierarchy, exhibiting stable performance once the working set exceeds the L2 cache and transitions to a bandwidth-bound regime.
+The AMD EPYC 7742 performs well for cache-resident problem sizes, particularly within the L3 cache, but shows a more pronounced performance drop when execution moves to DRAM, where NUMA effects and memory contention become significant. In both cases, scaling with core count is effective only until memory bandwidth is saturated.
+
+\subsection{GPU Architecture: NVIDIA A100}
+The NVIDIA A100 GPU displays a different behavior. For small problem sizes, performance is limited by kernel launch overheads and insufficient parallelism. As the grid size increases, the GPU rapidly reaches a bandwidth-bound regime and outperforms both CPU architectures for large problems, although still operating far below peak floating-point throughput due to the low arithmetic intensity of the stencil.
+
+\subsection{SYCL-Based Heterogeneous Execution}
+
+The SYCL implementation enables portable execution of the Jacobi stencil across CPU and GPU devices using a single-source programming model. Shared memory allocation and runtime-controlled domain decomposition simplify heterogeneous execution while allowing workload distribution between devices.
+
+Results show that performance improves as a larger fraction of the workload is assigned to the GPU. When CPU and GPU execute concurrently, overall performance is limited by the slower device, highlighting the importance of load balancing. For this memory-bound kernel, assigning most of the computation to the GPU provides the best performance.
+
+\subsection{Energy Footprint Considerations}
+From an energy perspective, architectural trends largely mirror performance behavior. The A64FX is well suited for memory-bound workloads, offering favorable energy efficiency due to its HBM-based memory subsystem. The AMD EPYC incurs higher energy costs for large problem sizes due to frequent DRAM and NUMA accesses. Although the A100 has a high power envelope, its short  time-to-solution for large grids can yield competitive energy-to-solution, while remaining inefficient for small workloads.
+
+\subsection{Summary}
+Overall, the results show that memory subsystem design is the dominant factor in Jacobi performance. The A64FX provides consistent and energy-efficient execution, the EPYC favors cache-resident workloads, and the GPU is the best choice for
+large-scale problems where massive parallelism and bandwidth can be fully exploited.
+
+\section{Conclusions}
+This work investigated the performance of a three-dimensional Jacobi stencil on the Deucalion supercomputer, targeting three heterogeneous architectures: the ARM-based Fujitsu A64FX, the AMD EPYC 7742 CPU, and the NVIDIA A100 GPU. By selecting problem sizes that map to specific cache levels and using a common, validated implementation, the study enabled a controlled analysis of memory hierarchy effects and architectural differences.
+
+The results show that the Jacobi stencil is a strongly memory-bound kernel across all platforms. Architecture-aware optimizations improved data locality and bandwidth utilization, but performance was ultimately limited by memory subsystem characteristics rather than peak compute capability. Performance counter analysis and roofline reasoning consistently reflected this behavior.
+
+Among the evaluated platforms, the A64FX demonstrated stable performance and good efficiency for memory-bound workloads due to its high-bandwidth HBM memory. The AMD EPYC performed well for cache-resident problem sizes but was more sensitive to DRAM and NUMA effects at scale. The NVIDIA A100 achieved the highest throughput for large problem sizes, while being inefficient for small workloads due to limited parallelism. The SYCL-based implementation further demonstrated functional portability across CPU and GPU devices, while highlighting the importance of workload balance in heterogeneous execution.
+
+Overall, this study highlights the importance of matching application characteristics to architectural features, showing that memory hierarchy and bandwidth dominate stencil performance on modern HPC systems.
+
+% References
+% \renewcommand{\bibname}{References}
+%\begin{thebibliography}{9}
+%    \bibitem{MACC}
+%        \red{Minho Advanced Computing Center (MACC).
+%        ``Deucalion User Guide'', accessed Nov.~2025.
+%        \href{https://docs.macc.fccn.pt}{Link}}
+%
+%    \bibitem{EuroHPC}
+%        \red{EuroHPC Joint Undertaking,
+%        ``Access Calls -- Technical Guidelines, Version 6 (26.05.2025),'' 2025.
+%        \href{https://www.eurohpc-ju.europa.eu/document/download/7ac29264-106d-497c-9683-42aec21bf10f_en?filename=Technical_Guidelines-all+calls-26.05.2025.pdf}{Link}}
+%\end{thebibliography}
+
+% Nomenclature (acronyms)
+% % \renewcommand{\nomname}{Nomenclature}
+% \nomenclature[01]{\textbf{ACA}}{Advanced Computing Architectures}
+% \printnomenclature
+
+\end{document}

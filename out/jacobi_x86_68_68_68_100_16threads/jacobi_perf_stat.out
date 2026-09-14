@@ -1,0 +1,30 @@
+# started on Sat Jan  3 14:52:24 2026
+
+
+ Performance counter stats for 'make run PROG=jacobi-x86 ARGS=68 68 68 100 THREADS=16':
+
+       202,902,829      instructions              #    0.38  insn per cycle         
+                                                  #    2.24  stalled cycles per insn  (76.07%)
+       538,954,425      cycles                                                        (72.16%)
+           255,870      branch-misses                                                 (63.92%)
+        35,430,967      cache-references                                              (60.01%)
+         1,746,731      cache-misses              #    4.930 % of all cache refs      (70.46%)
+       454,379,433      stalled-cycles-backend    #   84.31% backend cycles idle      (78.65%)
+        10,592,063      stalled-cycles-frontend   #    1.97% frontend cycles idle     (78.72%)
+   <not supported>      amd_l3/l3_accesses/                                         
+   <not supported>      amd_l3/l3_misses/                                           
+   <not supported>      dram_channel_data_controller_0                                   
+   <not supported>      dram_channel_data_controller_1                                   
+   <not supported>      dram_channel_data_controller_2                                   
+   <not supported>      dram_channel_data_controller_3                                   
+   <not supported>      dram_channel_data_controller_4                                   
+   <not supported>      dram_channel_data_controller_5                                   
+   <not supported>      dram_channel_data_controller_6                                   
+   <not supported>      dram_channel_data_controller_7                                   
+
+       0.073469660 seconds time elapsed
+
+       0.136159000 seconds user
+       0.034134000 seconds sys
+
+

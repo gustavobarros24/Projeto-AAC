@@ -1,0 +1,322 @@
+% !TEX project = xelatex
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage{packages}
+\input{macros}
+
+\pagenumbering{arabic}
+
+\begin{document}
+
+\title{Advanced Computing Architectures\\
+       \Large Work Assignment 2 (2025/26)}
+
+\author{
+    \IEEEauthorblockN{André Miranda}
+    \IEEEauthorblockA{MEI, PG60238}
+    \and
+    \IEEEauthorblockN{Gustavo Barros}
+    \IEEEauthorblockA{MEI, PG61527}
+    \and
+    \IEEEauthorblockN{Miguel Carvalho}
+    \IEEEauthorblockA{MEI, PG61153}
+}
+
+\maketitle
+
+% \begin{abstract}
+% \red{
+% This is a sample abstract for the report on Advanced Computing Architectures.
+% The report covers various aspects of computing architectures, including design principles,
+% performance metrics, and emerging technologies in the field.
+% Key findings and insights are summarized to provide a comprehensive overview
+% of the subject matter.
+% }
+% \end{abstract}
+%
+% \begin{IEEEkeywords}
+%     \red{High-Performance Computing, Deucalion, A64FX, AMD EPYC 7742, NVIDIA A100, Memory Hierarchy.}
+% \end{IEEEkeywords}
+
+\section{Introduction}
+This document presents a concise characterisation of the hardware in the
+Deucalion ARM, x86, and GPU partitions. Architectural specifications from MACC,
+EuroHPC, and vendor datasheets underpin the derivation of theoretical compute
+and memory ceilings, which are used to construct architecture-specific Roofline
+models. A brief overview of the measurement and validation methodology is also
+included.
+
+\section{Hardware Characterisation (Task 1.1)}
+
+\subsection{ARM Partition - Fujitsu A64FX (FX700)}
+\begin{itemize}[itemsep=0pt]
+    \item Model: Fujitsu A64FX, Armv8.2-A + SVE512
+    \item Cores: 48 compute cores @ 2.0\,GHz
+    \item Memory: 32\,GiB HBM2, $\sim$1.0\,TB/s bandwidth; latency $\sim$150\,ns
+    \item FP peak (DP): $\sim$3.07\,TFLOP/s
+    \item Cache: 64\,KiB L1D + 64\,KiB L1I per core; 32\,MiB L2 (4$\times$8\,MiB CMG-shared)
+\end{itemize}
+
+\subsection{x86 Partition - AMD EPYC 7742}
+\begin{itemize}[itemsep=0pt]
+    \item Model: AMD EPYC 7742 (Rome), Zen\,2
+    \item Cores: 64$\times$2 cores/node (dual-socket) @ 2.25\,GHz
+    \item Memory: 256\,GiB DDR4, $\sim$204.8\,GB/s per socket; latency 80-100\,ns
+    \item FP peak (DP): $\sim$4.6\,TFLOP/s per node (dual-socket)
+    \item Cache: 32\,KiB L1D + 512\,KiB L2 per core; 256\,MB shared L3 (8 CCDs)
+\end{itemize}
+
+\subsection{GPU Partition - NVIDIA A100}
+\begin{itemize}[itemsep=0pt]
+    \item Model: NVIDIA A100 (Ampere)
+    \item GPU cores: 6\,912 CUDA cores + 432 Tensor Cores
+    \item Memory: 40-80\,GB HBM2e, $\sim$1.6-2.0\,TB/s; latency 100-600\,ns
+    \item FP peak (DP): 9.7\,TFLOP/s per GPU (4$\times$GPU per node)
+    \item Cache: up to 192\,KiB L1/shared memory per SM; up to 40\,MiB unified L2
+\end{itemize}
+
+\subsection*{Method for Obtaining Figures}
+
+The reported figures were taken from official MACC\cite{MACC}/EuroHPC\cite{EuroHPC}
+documentation, respective vendor datasheets\cite{A64FXdatasheet}\cite{EPYC7742}\cite{NvidiaA100}
+and aditional sources\cite{A64FXevaluation}\cite{EpycWiki}\cite{NASAHECCEPYC}.
+Peak FLOP/s were derived from published architectural specifications and verified using theoretical
+calculations (FLOP/s = frequency $\times$ vector width $\times$ FMA operations $\times$ cores).
+
+Reported latencies and sustained bandwidths correspond to values commonly
+measured in independent HPC microbenchmark studies (e.g., STREAM, pointer-chasing).
+To cross-validate the documented values, hardware parameters were confirmed directly, using
+commands such as \verb|lscpu|, \verb|numactl --hardware|, \verb|nvidia-smi|, etc.
+
+\section{Building the roofline (Task 1.2)}
+
+\begin{figure}[hpbt]
+    \centering
+    \includegraphics[width=0.4\textwidth]{img/roofline-both.png}
+    \caption{Roofline model for the Fujitsu A64FX and AMD EPYC 7742.}
+    \label{fig:roofline-theoretical}
+\end{figure}
+
+Comparing the two processors for the Jacobi algorithm, both architectures show relevant potential.
+Although Jacobi is typically memory-bound and therefore benefits from the very
+high bandwidth of the A64FX, with appropriate blocking and vectorization it is
+possible to shift the execution closer to the compute-bound region where the
+AMD EPYC 7742 can take advantage of its higher peak floating-point throughput,
+making both attractive depending on how far memory pressure can be reduced.
+The values presented are theoretical peaks.
+
+\section{Adding the ceilings (Task 1.3)}
+
+\begin{figure}[hpbt]
+    \centering
+    \includegraphics[width=0.41\textwidth]{img/roofline-arm.png}
+    \caption{Roofline model with ceilings for the Fujitsu A64FX.}
+    \label{fig:roofline-a64fx}
+\end{figure}
+
+\vspace{-2em}
+
+\begin{figure}[hpbt]
+    \centering
+    \includegraphics[width=0.41\textwidth]{img/roofline-x86.png}
+    \caption{Roofline model with ceilings for the AMD EPYC 7742.}
+    \label{fig:roofline-epyc}
+\end{figure}
+
+\clearpage
+
+\subsection*{Compute ceilings}
+
+\begin{itemize}[itemsep=0pt]
+    \item\textbf{ILP}: set by the maximum vectorized FLOPs per cycle. The A64FX ceiling
+        applies a $\times$5 reduction (pipeline limits), while EPYC is bounded by its two
+        256-bit FMAs.
+
+    \item\textbf{No-vectorization}: scalar execution, removing vector lanes.
+        Placed $\times$8 below ILP for A64FX (512-bit SVE) and $\times$4 for EPYC (256-bit AVX2).
+
+    \item\textbf{TLP}: scaled by available hardware threads, i.e.\ 48 (A64FX) and 128 (EPYC).
+\end{itemize}
+
+\subsection*{Bandwidth ceilings}
+
+The bandwidth hierarchy follows the cache and memory structure of each system.
+Ceilings for L1, L2, and L3 (EPYC) or L1 and L2 (A64FX) are derived from the
+theoretical node-level bandwidths, scaled to 70\% to approximate practical limits.
+For the memory-bound region, the DRAM ceilings use STREAM (Triad) measurements:
+\begin{itemize}[itemsep=0pt]
+    \item A64FX: $\sim$234~GB/s;
+    \item EPYC: $\sim$196~GB/s.
+\end{itemize}
+For the A64FX, an additional NUMA ceiling (inter-CMG HBM) is placed at one quarter
+of the HBM bandwidth to reflect cross-CMG traffic constraints.
+
+\section{Testing methodology (Task 1.4)}
+
+Goal: characterise performance bottlenecks of the target code/kernels using
+roofline-style analysis, low-level profiling and produce measurements that are
+reproducible and statistically robust so conclusions about scaling and bottlenecks
+are sound.
+
+\subsection{Testing Protocol}
+\subsection*{Hardware \& Software}
+
+\begin{itemize}[itemsep=0pt]
+    \item Target platform: Deucalion CPU partitions (AMD EPYC/Fujitsu A64FX).
+    \item Compiler \& Flags: \verb|GCC/14.3.0| and Clang
+        (from the modules \verb|Clang/13.0.1-GCCcore-11.3.0| or \verb|FJSVstclanga/1.0.21.02a|)
+        with \verb|-O2| and \verb|-O3| to evaluate optimisation impact.
+\end{itemize}
+
+\subsection*{Number of Runs \& Statistics}
+
+\begin{itemize}[itemsep=0pt]
+    \item Each experiment repeated 10 times.
+    \item Outliers removed with interquartile range (IQR \cite{IQR}).
+    \item Report mean, standard deviation, and 95\% confidence interval.
+\end{itemize}
+
+Using multiple runs with IQR outlier removal provides stable and noise-resistant measurements, unlike simple averaging. The mean plus standard deviation shows both central tendency and variability.
+
+\subsection*{Profiling Tools}
+
+\begin{itemize}[itemsep=0pt]
+    \item \textbf{Intel VTune Profiler}/\textbf{perf}: for CPU-bound analysis, cache misses,
+        branch mispredictions, cycles, CPI. It was chosen because they expose
+        low-level hardware counters essential for Roofline placement and bottleneck diagnosis.
+    \item \textbf{Intel Advisor}: for Roofline model generation (operational intensity vs. FLOP/s).
+    \item \textbf{NVIDIA Nsight} (\verb|nsys|): provides kernel-level timing, memory throughput, and occupancy.
+\end{itemize}
+
+\subsection{List of Tests to Be Performed}
+
+\textbf{Scalability Analysis}: strong and weak scaling with up to N threads (maximum thread count supported by node) to evaluate parallel efficiency and identify limits imposed by Amdahl or memory bandwidth.
+
+\textbf{Parallelisation Overhead}:
+Measure creation/destruction of threads, synchronisation latency and barrier cost to distinguish compute bottlenecks from runtime overhead.
+
+\textbf{Cache \& Memory Behaviour}:
+Using perf or VTune events: L1, L2, LLC miss rates, Memory bandwidth and Prefetcher behaviour or MERIC, to map code behaviour to the memory hierarchy and determine where Roofline ceilings occur.
+
+\textbf{Computational Intensity/Roofline Model}:
+Use Intel Advisor to compute: FLOPs, Memory traffic and Operational intensity. Mainly to classify kernel as compute-bound or memory-bound and predict optimisation opportunities.
+
+\textbf{Energy}:
+Using perf energy or RAPL counters to correlate energy efficiency with scalability and memory usage.
+
+\subsection*{Metrics Collected}
+\begin{itemize}[itemsep=0pt]
+    \item Execution time;
+    \item Hardware counters: cache misses, cycles, CPI, etc.;
+    \item Energy: Joules, power;
+    \item FLOP/s and operational intensity for Roofline placement.
+\end{itemize}
+
+\subsection{Data Structure Sizes for Memory-Hierarchy Analysis}
+To evaluate memory effects, three problem sizes were selected:
+\subsection*{Fits in L1 Cache}
+\begin{itemize}[itemsep=0pt]
+    \item Typical L1 size per core $\sim$32 KiB.
+    \item Choose a data structure of 8-16 KiB, e.g., array of 2\,048 ints or similar.
+\end{itemize}
+
+\subsection*{Fits in LLC but exceeds L1/L2}
+\begin{itemize}[itemsep=0pt]
+    \item Typical LLC size $\sim$32-64 MiB.
+    \item Choose data around 8-16 MiB.
+\end{itemize}
+
+\subsection*{Requires External RAM}
+\begin{itemize}[itemsep=0pt]
+    \item Use >1 GiB data.
+\end{itemize}
+
+% References
+% \renewcommand{\bibname}{References}
+\begin{thebibliography}{9}
+    \bibitem{MACC}
+        Minho Advanced Computing Center (MACC).
+        ``Deucalion User Guide'', accessed Nov.~2025.
+        \href{https://docs.macc.fccn.pt}{Link}
+
+    \bibitem{EuroHPC}
+        EuroHPC Joint Undertaking,
+        ``Access Calls -- Technical Guidelines, Version 6 (26.05.2025),'' 2025.
+        \href{https://www.eurohpc-ju.europa.eu/document/download/7ac29264-106d-497c-9683-42aec21bf10f_en?filename=Technical_Guidelines-all+calls-26.05.2025.pdf}{Link}
+
+    \bibitem{A64FXdatasheet}
+        Fujitsu Ltd.,
+        ``FUJITSU Processor A64FX -- Architecture and Specifications,'' 2020.
+        \href{https://www.fujitsu.com/global/products/computing/servers/supercomputer/a64fx/}{Link}
+
+    \bibitem{EPYC7742}
+        AMD,
+        ``AMD EPYC 7742 Processor (Rome) -- Product Specifications and Performance Guide,''
+        2019--2024.
+        \href{https://www.amd.com/en/products/cpu/amd-epyc-7742}{Link}
+
+    \bibitem{NvidiaA100}
+        NVIDIA Corporation,
+        ``NVIDIA A100 Tensor Core GPU Architecture -- Whitepaper,'' 2020.
+        \href{https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf}{Link}
+
+    \bibitem{A64FXevaluation}
+        Alappat et~al.,
+        ``A64FX -- Technical Presentation,'' Epicure HPC, 2025.
+        \href{https://epicure-hpc.eu/wp-content/uploads/2025/03/A64FX_Technical_presentation_epicure-Feb2025.pdf}{Link}
+
+    \bibitem{EpycWiki}
+        WikiChip,
+        ``AMD EPYC Rome (7742) Microarchitecture Overview,'' accessed Nov.~2025.
+        \href{https://en.wikichip.org/wiki/amd/epyc/7742}{Link}
+
+    \bibitem{NASAHECCEPYC}
+        NASA HECC Knowledge Base,
+        ``AMD Rome Processors – HECC Knowledge Base,'' accessed Nov.~2025.
+        \href{https://www.nas.nasa.gov/hecc/support/kb/amd-rome-processors_658.html}{Link}
+
+    \bibitem{IQR}
+        Wikipedia,
+        ``Interquartile Range,'' accessed Nov.~2025.
+        \href{https://en.wikipedia.org/wiki/Interquartile_range}{Link}
+\end{thebibliography}
+
+% \clearpage
+%
+% \subsection*{Peak Floating-Point Performance (FP32/FP64)}
+%
+% For a processor operating at frequency $f$, with vector width $w$
+% (elements per vector), $u$ FMA units per core, and $c$ compute cores, the peak
+% performance is:
+% \[
+% P_\text{peak} = f \times w \times 2u \times c.
+% \]
+%
+% \textbf{A64FX (ARM).}
+% Each core supports SVE512 (8 doubles or 16 floats per vector) with two FMA units.
+% Using the operational frequency of 2.0\,GHz on the FX700 nodes:
+% \[
+% \text{FP64: } 2.0 \times 8 \times 2 \times 48 \approx 3.07~\text{TFLOP/s},
+% \]
+% \[
+% \text{FP32: } 2.0 \times 16 \times 2 \times 48 \approx 6.14~\text{TFLOP/s}.
+% \]
+%
+% \textbf{EPYC~7742 (x86).}
+% AVX2 provides 4 doubles or 8 floats per 256-bit vector, with two FMA units per core.
+% Using the base frequency of 2.25\,GHz:
+% \[
+% \text{FP64: } 2.25 \times 4 \times 2 \times 64 \approx 2.30~\text{TFLOP/s (per socket)},
+% \]
+% \[
+% \text{FP32: } 2.25 \times 8 \times 2 \times 64 \approx 4.61~\text{TFLOP/s (per socket)}.
+% \]
+% On Deucalion's dual-socket nodes this corresponds to 4.61\,TFLOP/s FP64 and
+% 9.22\,TFLOP/s FP32 per node.
+
+% Nomenclature (acronyms)
+% % \renewcommand{\nomname}{Nomenclature}
+% \nomenclature[01]{\textbf{ACA}}{Advanced Computing Architectures}
+% \printnomenclature
+
+\end{document}

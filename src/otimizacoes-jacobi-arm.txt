@@ -1,0 +1,256 @@
+1. LOOP BLOCKING PARA CACHE L2
+
+ORIGINAL:
+O código original itera linearmente sobre todas as dimensões sem considerar
+a hierarquia de cache:
+
+    for (size_t i = 1; i < nx - 1; ++i) {
+        for (size_t j = 1; j < ny - 1; ++j) {
+            for (size_t k = 1; k < nz - 1; ++k) {
+                kernel_compute_point(...);
+            }
+        }
+    }
+
+OTIMIZADO:
+Introdução de constantes de tiling e loops aninhados com tiles:
+
+    constexpr size_t TILE_I = 16;
+    constexpr size_t TILE_J = 16;
+    
+    for (size_t ti = 0; ti < num_tiles_i; ++ti) {
+        for (size_t tj = 0; tj < num_tiles_j; ++tj) {
+            // Processar tile [ti, tj]
+            for (size_t i = i_start; i < i_end; ++i) {
+                for (size_t j = j_start; j < j_end; ++j) {
+                    kernel_compute_row(...);
+                }
+            }
+        }
+    }
+- O A64FX tem 8 MiB de cache L2 partilhada por CMG (Core Memory Group, ~12 cores)
+- Tiles de 16x16 garantem que os dados cabem na cache L2
+- Melhora a localidde temporal: dados são reutilizados antes de serem evicted
+- Reduz cache misses
+2. VETORIZAÇÃO SIMD COM SVE512
+
+ORIGINAL:
+Função que processa um único ponto por chamada:
+
+    inline void kernel_compute_point(
+        double* read_grid_ptr,
+        double* write_grid_ptr,
+        size_t i, size_t j, size_t k,
+        size_t ny, size_t nz,
+        double C)
+    {
+        size_t current_idx = (i * ny * nz) + (j * nz) + k;
+        // ... processa 1 ponto
+    }
+
+OTIMIZADO:
+Função que processa uma linha inteira com vetorização explícita:
+
+    inline void kernel_compute_row(
+        const double* __restrict__ read_grid_ptr,
+        double* __restrict__ write_grid_ptr,
+        size_t i, size_t j,
+        size_t ny, size_t nz,
+        double C,
+        size_t k_start, size_t k_end)
+    {
+        const size_t base_idx = (i * ny * nz) + (j * nz);
+        const size_t stride_i = ny * nz;
+        
+        #pragma omp simd aligned(read_grid_ptr, write_grid_ptr: 64) simdlen(8)
+        for (size_t k = k_start; k < k_end; ++k) {
+            // ... processa 8 pontos em paralelo com SVE512
+        }
+    }
+- SVE512 (Scalable Vector Extension) do A64FX tem registos de 512 bits
+- 512 bits / 64 bits por double = 8 doubles processados em paralelo
+- simdlen(8) instrui o compilador a usar vetores de 8 elementos
+- aligned(...: 64) alinhamento de 64 bytes (512 bits) para loads/stores
+- O loop interno (k) foi escolhido para vetorização porque:
+   Acesso contíguo da memória   Sem dependências entre iterações
+
+3. QUALIFICADORES __restrict__ PARA ALIASING
+
+ORIGINAL:
+Pointers sem informação de aliasing:
+
+    double* read_grid_ptr,
+    double* write_grid_ptr,
+
+OTIMIZADO:
+Pointers com qualificador restrict:
+
+    const double* __restrict__ read_grid_ptr,
+    double* __restrict__ write_grid_ptr,
+
+- __restrict__ informa o compilador que os ponteiros não se sobrepõem (no aliasing)
+- Permite ao compilador:
+  Reordenar loads e stores
+  Manter valores em registos  Código vetorial mais agressivo
+
+4. COLLAPSE(2) NA DIRETIVA OPENMP
+
+ORIGINAL:
+Paralelização apenas no loop externo:
+
+    #pragma omp parallel for schedule(static)
+    for (size_t i = 1; i < nx - 1; ++i) {
+
+OTIMIZADO:
+Paralelização com collapse nos dois loops de tiles:
+
+    #pragma omp parallel for collapse(2) schedule(static)
+    for (size_t ti = 0; ti < num_tiles_i; ++ti) {
+        for (size_t tj = 0; tj < num_tiles_j; ++tj) {
+
+- collapse(2) funde os dois loops num único espaço de iteração
+- Aumenta o número de iterações paralelas: num_tiles_i * num_tiles_j- Reduz overhead de sincronização entre threads
+
+5. PRÉ-CÁLCULO DE ÍNDICES E OFFSETS
+
+ORIGINAL:
+Cálculo de índice completo dentro do loop:
+
+    size_t current_idx = (i * ny * nz) + (j * nz) + k;
+    double n_east = read_grid_ptr[current_idx + (ny*nz)];
+
+OTIMIZADO:
+Base e stride calculados fora do loop:
+
+    const size_t base_idx = (i * ny * nz) + (j * nz);
+    const size_t stride_i = ny * nz;
+    
+    for (size_t k = k_start; k < k_end; ++k) {
+        const size_t current_idx = base_idx + k;
+        const double n_east = read_grid_ptr[current_idx + stride_i];
+    }
+
+- Reduz multiplicações redundantes dentro do loop crític
+- Cálculos de índice são movidos para fora do loop vetorizado
+
+6. INICIALIZAÇÃO COM FIRST-TOUCH NUMA
+
+ORIGINAL:
+Inicialização sequencial simples:
+
+    void initialize_grid(std::vector<double>& grid, ...) {
+        for (size_t i = 0; i < nx; ++i) {
+            for (size_t j = 0; j < ny; ++j) {
+                for (size_t k = 0; k < nz; ++k) {
+                    // inicialização sequencial
+                }
+            }
+        }
+    }
+
+OTIMIZADO:
+Inicialização paralela com mesmo padrão de tiling da computação:
+
+    void initialize_grid(std::vector<double>& grid, ...) {
+        #pragma omp parallel for collapse(2) schedule(static)
+        for (size_t ti = 0; ti < num_tiles_i; ++ti) {
+            for (size_t tj = 0; tj < num_tiles_j; ++tj) {
+                // inicialização paralela por tiles
+                #pragma omp simd
+                for (size_t k = 1; k < nz - 1; ++k) {
+                    grid[current_idx] = 0.0;
+                }
+            }
+        }
+    }
+
+- Política NUMA first-touch: páginas de memória são alocadas no nó NUMA do thread que primeiro escreve nelas
+- Tentar maximizar largura de banda
+- Sem first-touch, todos os dados seriam alocados num único nó NUMA.
+
+7. CONSTANTES COMO const PARA OTIMIZAÇÃO DO COMPILADOR
+
+ORIGINAL:
+Variáveis locais sem qualificadores:
+
+    double self = read_grid_ptr[current_idx];
+    double n_north = read_grid_ptr[current_idx + nz];
+
+OTIMIZADO:
+Variáveis declaradas como const:
+
+    const double self = read_grid_ptr[current_idx];
+    const double n_north = read_grid_ptr[current_idx + nz];
+
+- Informa ao compilador que valores não mudam após atribuição
+- Permite manter valores em registos vetoriais
+- Permite reordenamento agressivo d instruções
+- Melhora o scheduling de instruções
+
+8. INICIALIZAÇÃO DE AMBOS OS GRIDS
+
+ORIGINAL:
+Apenas grid_a é inicializado:
+
+    initialize_grid(grid_a, nx, ny, nz);
+
+OTIMIZADO:
+Ambos os grids são inicializados:
+
+    initialize_grid(grid_a, nx, ny, nz);
+    initialize_grid(grid_b, nx, ny, nz);
+
+- Garante first-touch NUMA correto para ambos os grids
+- Evita page fault
+- grid_b sem inicialização seria alocado no nó NUMA do thread principal
+
+FLAGS
+
+- O3: Otimização agressiva
+- fopenmp: Suporte OpenMP para paralelização
+- march=armv8.2-a+sve: Arquitetura ARM v8.2 co SVE
+- msve-vector-bits=512: Vetores SVE de 512 bits
+
+
+NUMA (Non-Uniform Memory Access):
+Em sistemas multi-processador modernos como o A64FX, a memória não está
+ligada uniformemente a todos os cores. Cada grupo de cores (CMG no A64FX)
+tem o seu próprio controlador de memória HBM2:
+
+POLÍTICA FIRST-TOUCH:
+É a política padrão do Linux para alocar páginas de memória em sistemas NUMA:
+- Quando um programa faz malloc/new, a memória é apenas RESERVADA (virtual)
+- A página física só é ALOCADA quando alguém ESCREVE nela pela primeira vez
+- A página fica no nó NUMA do core que fez essa primeira escrita (first touch)
+
+PROBLEMA COM INICIALIZAÇÃO SEQUENCIAL:
+    // Thread principal (core 0, CMG 0) executa isto sozinho:
+    for (i...) for (j...) for (k...)
+        grid[idx] = 0.0;  // Fisrt Touch, Todas as páginas vão para HBM do CMG 0
+    
+    // Depois, na computação paralela:
+    Thread 1 (CMG 0): acede memória LOCAL
+    Thread 2 (CMG 1): acede memória REMOTA
+    Thread 3 (CMG 2): acede memória REMOTA
+    Thread 4 (CMG 3): acede memória REMOTA
+    
+    Como há 3 threads a acederem através de interconexão o acesso é mais lento.
+
+SOLUÇÃO COM INICIALIZAÇÃO PARALELA:--------
+    // Cada thread inicializa os seus próprios tiles:
+    #pragma omp parallel for collapse(2)
+    for (ti...) for (tj...)
+        // Thread X faz first-touch dos tiles que vai computar
+        grid[tile_idx] = 0.0;
+    
+    // Na computação, mesmo schedule(static) garante mesma distribuição:
+    Thread 1: dados no HBM do CMG 0: acesso LOCAL
+    Thread 2: dados no HBM do CMG 1: acesso LOCAL
+    Thread 3: dados no HBM do CMG 2: acesso LOCAL
+    Thread 4: dados no HBM do CMG 3: acesso LOCAL
+
+    Como vai haver mais threads a aceder por acesso local é possível aumentar a bandwidth.
+
+schedule(static):
+- Se inicialização e computação usam o mesmo padrão de loops e schedule(static), o thread X recebe as mesmas iterações em ambas as fases
+- Isto dá para garantir que quem fez first-touch é quem vai computar esses dados.

@@ -1,0 +1,207 @@
+g++ -std=c++17 -Wall -pedantic -fopenmp -D_ISOC23_SOURCE=0 -O3 -flto -march=armv8.2-a+sve -msve-vector-bits=512 -o bin/jacobi-arm src/jacobi-arm.cpp
+=== Run #1 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  9.4496 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   90.3714 GFLOPS/s
+Est. Bandwidth: 722.9710 GB/s
+------------------------------------------
+
+=== Run #2 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.7061 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   98.0886 GFLOPS/s
+Est. Bandwidth: 784.7091 GB/s
+------------------------------------------
+
+=== Run #3 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.5945 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   99.3619 GFLOPS/s
+Est. Bandwidth: 794.8956 GB/s
+------------------------------------------
+
+=== Run #4 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.5513 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   99.8647 GFLOPS/s
+Est. Bandwidth: 798.9173 GB/s
+------------------------------------------
+
+=== Run #5 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.6606 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   98.6039 GFLOPS/s
+Est. Bandwidth: 788.8311 GB/s
+------------------------------------------
+
+=== Run #6 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.7669 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   97.4089 GFLOPS/s
+Est. Bandwidth: 779.2708 GB/s
+------------------------------------------
+
+=== Run #7 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.7688 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   97.3869 GFLOPS/s
+Est. Bandwidth: 779.0953 GB/s
+------------------------------------------
+
+=== Run #8 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.9537 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   95.3763 GFLOPS/s
+Est. Bandwidth: 763.0104 GB/s
+------------------------------------------
+
+=== Run #9 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.8794 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   96.1740 GFLOPS/s
+Est. Bandwidth: 769.3920 GB/s
+------------------------------------------
+
+=== Run #10 ===
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.7516 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   97.5785 GFLOPS/s
+Est. Bandwidth: 780.6276 GB/s
+------------------------------------------
+
+All 10 runs completed. Outputs: out/jacobi_arm
+Starting measurements script...
+
+=== Jacobi Summary (IQR-filtered, median) ===
+Input dir: out/jacobi_arm
+Runs considered: 10
+Runs parsed: 10
+Outlier rule: Tukey IQR, k=1.5, applied on elapsed time
+Kept runs: 9 | Removed as outliers: 1
+Removed:
+  - jacobi_run_1.out: elapsed=9.449600s
+
+Median Elapsed Time:   8.751600 s
+Median Performance:    97.578500 GFLOP/s
+Median Est. Bandwidth: 780.627600 GB/s
+
+Kept runs:
+  - jacobi_run_10.out: t=8.751600s, perf=97.578500 GFLOP/s, bw=780.627600 GB/s
+  - jacobi_run_2.out: t=8.706100s, perf=98.088600 GFLOP/s, bw=784.709100 GB/s
+  - jacobi_run_3.out: t=8.594500s, perf=99.361900 GFLOP/s, bw=794.895600 GB/s
+  - jacobi_run_4.out: t=8.551300s, perf=99.864700 GFLOP/s, bw=798.917300 GB/s
+  - jacobi_run_5.out: t=8.660600s, perf=98.603900 GFLOP/s, bw=788.831100 GB/s
+  - jacobi_run_6.out: t=8.766900s, perf=97.408900 GFLOP/s, bw=779.270800 GB/s
+  - jacobi_run_7.out: t=8.768800s, perf=97.386900 GFLOP/s, bw=779.095300 GB/s
+  - jacobi_run_8.out: t=8.953700s, perf=95.376300 GFLOP/s, bw=763.010400 GB/s
+  - jacobi_run_9.out: t=8.879400s, perf=96.174000 GFLOP/s, bw=769.392000 GB/s
+
+Running jacobi with perf stat...
+EVENTS=instructions,cycles,branch-misses,cache-references,cache-misses,stalled-cycles-backend,stalled-cycles-frontend,sve_inst_retired,sve_ld_gather_spec,sve_st_scatter_spec,sve_ldff_spec,sve_pred_spec
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.7549 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   97.5425 GFLOPS/s
+Est. Bandwidth: 780.3401 GB/s
+------------------------------------------
+Perf stat measurement completed. Output: out/jacobi_arm/jacobi_perf_stat.out
+
+No METRICS set, skipping ncu measurement.

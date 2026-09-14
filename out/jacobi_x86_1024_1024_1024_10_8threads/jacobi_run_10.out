@@ -1,0 +1,15 @@
+Running bin/jacobi-x86 with OMP_NUM_THREADS=8
+OMP_NUM_THREADS=8 ./bin/jacobi-x86 1024 1024 1024 10
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Optimized for AMD EPYC 7742 (Zen 2)
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      10
+Memory:          16384 MB
+OpenMP Threads:  8
+Block Size:      32 x 32
+------------------------------------------
+Elapsed Time:  5.5794 seconds
+Total FLOPs:   85.3970 GFLOPs
+Performance:   15.3059 GFLOPS/s
+Est. Bandwidth: 122.4469 GB/s
+------------------------------------------

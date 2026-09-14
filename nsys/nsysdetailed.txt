@@ -1,0 +1,96 @@
+[uminhocp033@gnx502 src]$ nsys profile --trace=cuda,nvtx,osrt --stats=true -o jacobi_sycl_detailed sycl-jacobi 1024 1024 1024 10 0.5
+--- Hybrid CPU+GPU Jacobi ---
+GPU: NVIDIA A100-SXM4-40GB
+CPU: AMD EPYC 7742 64-Core Processor
+Workload Split (X-dimension):
+  GPU: Rows 1 to 511 (511 rows)
+  CPU: Rows 512 to 1022 (511 rows)
+----------------------------------------
+Elapsed Time:   6.0373 seconds
+Total FLOPs:    85.3970 GFLOPs
+Performance:    14.1448 GFLOPS/s
+Est. Bandwidth: 113.1587 GB/s
+----------------------------------------
+Generating '/tmp/nsys-report-cbef.qdstrm'
+[1/8] [========================100%] jacobi_sycl_detailed.nsys-rep
+[2/8] [========================100%] jacobi_sycl_detailed.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+SKIPPED: /projects/F202500010HPCVLABUMINHO/uminhocp033/ACA/src/jacobi_sycl_detailed.sqlite does not contain NV Tools Extension (NVTX) data.
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)     Min (ns)     Max (ns)       StdDev (ns)             Name
+ --------  ---------------  ---------  -------------  ------------  ----------  -------------  ---------------  ----------------------
+     79.4   66,741,607,115         90  741,573,412.4   1,466,057.5       2,170  4,034,602,932  1,484,588,479.6  futex
+     19.7   16,567,471,301        744   22,268,106.6  10,092,163.5       1,630    109,924,484     30,846,477.8  poll
+      0.3      268,545,651         28    9,590,916.1       4,655.0       1,380    138,366,949     35,202,605.8  mmap
+      0.3      260,622,398        775      336,287.0      18,310.0         320     27,819,659      1,334,643.1  ioctl
+      0.1       44,730,518         42    1,065,012.3   1,058,419.5   1,011,004      1,318,333         42,585.0  nanosleep
+      0.0       34,047,038        117      291,000.3       4,510.0         870     11,356,133      1,188,406.6  fopen
+      0.0       30,803,075        165      186,685.3      15,040.0         100     15,332,602      1,363,007.6  fread
+      0.0       30,722,154         11    2,792,923.1   2,934,665.0      15,890      3,799,581        973,629.9  pthread_mutex_lock
+      0.0       13,410,232          1   13,410,232.0  13,410,232.0  13,410,232     13,410,232              0.0  pread64
+      0.0        6,472,887         19      340,678.3     350,328.0     147,040        569,027        104,369.3  pthread_create
+      0.0        2,910,609         97       30,006.3       1,200.0         530        424,297         78,430.3  fclose
+      0.0        2,183,044         49       44,551.9       7,000.0       3,550        795,796        137,855.0  mmap64
+      0.0        1,566,146         84       18,644.6       3,540.0         649        333,028         59,438.3  open64
+      0.0        1,215,194         25       48,607.8       1,330.0         800      1,092,994        217,699.8  read
+      0.0          991,036         88       11,261.8         280.0         120        510,017         72,076.7  fcntl
+      0.0          753,857         12       62,821.4      68,239.5         440         89,589         22,579.7  sem_timedwait
+      0.0          451,217          3      150,405.7       8,320.0       6,039        436,858        248,077.6  fopen64
+      0.0          341,818         14       24,415.6       3,695.0       1,340        246,849         64,501.4  munmap
+      0.0          119,570          8       14,946.3      12,835.0         130         36,970         15,187.2  mprotect
+      0.0          114,292        102        1,120.5          69.5          49         66,720          7,680.9  fgets
+      0.0           88,360         12        7,363.3       1,410.0         491         51,140         14,509.5  putc
+      0.0           51,378         54          951.4          71.0          40         31,290          4,387.9  fwrite
+      0.0           47,268         12        3,939.0       3,460.0       1,071          8,840          2,604.1  open
+      0.0           35,899        515           69.7          40.0          40          3,270            198.0  pthread_cond_broadcast
+      0.0           35,141         14        2,510.1       2,090.0       1,700          5,440          1,002.2  write
+      0.0           32,150          3       10,716.7       7,830.0       2,380         21,940         10,094.5  pipe2
+      0.0           21,330          3        7,110.0       2,870.0       2,310         16,150          7,833.9  socket
+      0.0           16,030          2        8,015.0       8,015.0       4,640         11,390          4,773.0  connect
+      0.0            4,339         42          103.3          50.0          49            810            144.5  fflush
+      0.0            2,791         10          279.1         290.0         150            410             92.9  dup
+      0.0            1,440          1        1,440.0       1,440.0       1,440          1,440              0.0  bind
+      0.0              980          1          980.0         980.0         980            980              0.0  listen
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)      Max (ns)      StdDev (ns)              Name
+ --------  ---------------  ---------  -------------  -------------  -----------  -------------  -------------  --------------------------
+     82.1    1,410,024,582         10  141,002,458.2   21,583,570.5   19,120,744  1,215,588,225  377,573,195.0  cuEventSynchronize
+     15.7      269,276,437          2  134,638,218.5  134,638,218.5  130,123,281    139,153,156    6,385,085.8  cuMemFree_v2
+      1.2       20,806,865          2   10,403,432.5   10,403,432.5       40,520     20,766,345   14,655,371.4  cuMemAllocManaged
+      0.9       15,424,342          1   15,424,342.0   15,424,342.0   15,424,342     15,424,342            0.0  cuModuleLoadDataEx
+      0.1        1,140,453         10      114,045.3       56,344.0       22,600        676,977      198,615.2  cuStreamCreateWithPriority
+      0.0          738,387         11       67,126.1        5,560.0        4,540        682,467      204,087.2  cuEventRecord
+      0.0          618,458         10       61,845.8       59,604.5       42,990         87,320       11,851.0  cuLaunchKernel
+      0.0          135,069          1      135,069.0      135,069.0      135,069        135,069            0.0  cuModuleUnload
+      0.0           67,080         10        6,708.0        6,960.0        3,491          8,850        1,733.1  cuEventDestroy_v2
+      0.0           54,530         10        5,453.0        4,145.0        2,420         19,380        4,991.3  cuStreamDestroy_v2
+      0.0           35,121         11        3,192.8        3,100.0        1,650          5,030          866.6  cuEventCreate
+      0.0           32,810         10        3,281.0        1,400.0        1,040         17,690        5,111.5  cuStreamSynchronize
+      0.0            1,670          1        1,670.0        1,670.0        1,670          1,670            0.0  cuCtxSetCurrent
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances    Avg (ns)       Med (ns)     Min (ns)     Max (ns)      StdDev (ns)                                                   Name
+ --------  ---------------  ---------  -------------  ------------  ----------  -------------  -------------  ----------------------------------------------------------------------------------------------------
+    100.0    2,263,582,121         10  226,358,212.1  21,634,714.5  19,177,520  2,069,278,873  647,537,523.7  Typeinfo name for main::[lambda(sycl::_V1::handler &) (instance 1)]::operator ()(sycl::_V1::handler…
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)   Count   Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)               Operation
+ --------  ---------------  -------  --------  --------  --------  --------  -----------  ------------------------------------
+     97.5      702,559,492  168,962   4,158.1   3,327.0       351   255,454      4,822.2  [CUDA memcpy Unified Host-to-Device]
+      2.5       17,697,065    2,405   7,358.4   4,832.0        95    87,871     10,685.9  [CUDA memcpy Unified Device-to-Host]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)   Count   Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)               Operation
+ ----------  -------  --------  --------  --------  --------  -----------  ------------------------------------
+  3,500.986  168,962     0.021     0.004     0.004     1.044        0.082  [CUDA memcpy Unified Host-to-Device]
+    185.668    2,405     0.077     0.004     0.004     1.044        0.154  [CUDA memcpy Unified Device-to-Host]
+
+Generated:
+    /projects/F202500010HPCVLABUMINHO/uminhocp033/ACA/src/jacobi_sycl_detailed.nsys-rep
+    /projects/F202500010HPCVLABUMINHO/uminhocp033/ACA/src/jacobi_sycl_detailed.sqlite

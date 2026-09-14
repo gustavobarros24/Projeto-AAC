@@ -1,0 +1,10 @@
+
+=== Start: [2025/12/05 11:07:03] === 
+Peak bandwidth measurement started...
+Peak bandwidth measurement finished.
+Analysis started...
+Result file: /home/pg61153/WA2/roofline/rank.0/trc000/trc000.advixe 
+Application exit code: 0 
+Result file: /home/pg61153/WA2/roofline/rank.0/trc000/trc000.advixe 
+Analysis completed
+=== End: [2025/12/05 11:07:44] === 

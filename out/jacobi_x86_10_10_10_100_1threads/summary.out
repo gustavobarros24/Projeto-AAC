@@ -1,0 +1,22 @@
+=== Jacobi Summary (IQR-filtered, median) ===
+Input dir: out/jacobi_x86_10_10_10_100_1threads
+Runs considered: 10
+Runs parsed: 10
+Outlier rule: Tukey IQR, k=1.5, applied on elapsed time
+Kept runs: 10 | Removed as outliers: 0
+
+Median Elapsed Time:   0.000100 s
+Median Performance:    6.006300 GFLOP/s
+Median Est. Bandwidth: 48.050450 GB/s
+
+Kept runs:
+  - jacobi_run_1.out: t=0.000100s, perf=5.835600 GFLOP/s, bw=46.684700 GB/s
+  - jacobi_run_10.out: t=0.000100s, perf=6.126300 GFLOP/s, bw=49.010600 GB/s
+  - jacobi_run_2.out: t=0.000100s, perf=6.164000 GFLOP/s, bw=49.312300 GB/s
+  - jacobi_run_3.out: t=0.000100s, perf=5.965600 GFLOP/s, bw=47.725000 GB/s
+  - jacobi_run_4.out: t=0.000100s, perf=6.101600 GFLOP/s, bw=48.812800 GB/s
+  - jacobi_run_5.out: t=0.000100s, perf=6.000700 GFLOP/s, bw=48.005400 GB/s
+  - jacobi_run_6.out: t=0.000100s, perf=5.952700 GFLOP/s, bw=47.621700 GB/s
+  - jacobi_run_7.out: t=0.000100s, perf=6.071800 GFLOP/s, bw=48.574700 GB/s
+  - jacobi_run_8.out: t=0.000100s, perf=6.007600 GFLOP/s, bw=48.061000 GB/s
+  - jacobi_run_9.out: t=0.000100s, perf=6.005000 GFLOP/s, bw=48.039900 GB/s

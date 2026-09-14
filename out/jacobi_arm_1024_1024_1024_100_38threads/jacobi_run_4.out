@@ -1,0 +1,14 @@
+Running bin/jacobi-arm with OMP_NUM_THREADS=38
+OMP_NUM_THREADS=38 ./bin/jacobi-arm 1024 1024 1024 100
+--- 3D Jacobi Stencil (Memory-Bound) ---
+Grid Dimensions: 1024 x 1024 x 1024 (1073741824 points)
+Time Steps:      100
+Memory:          16384 MB
+OpenMP Threads:  38
+Tile Size:       16 x 16
+------------------------------------------
+Elapsed Time:  8.5513 seconds
+Total FLOPs:   853.9701 GFLOPs
+Performance:   99.8647 GFLOPS/s
+Est. Bandwidth: 798.9173 GB/s
+------------------------------------------

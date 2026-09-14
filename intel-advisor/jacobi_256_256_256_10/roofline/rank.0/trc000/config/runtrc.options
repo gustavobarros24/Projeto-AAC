@@ -1,0 +1,17 @@
+-r
+/home/pg61153/WA2/roofline/rank.0/trc000
+-quiet
+-cs-file
+/home/pg61153/WA2/roofline/rank.0/callstacks.def
+--cs-mode=no-count-loops,no-count-flops,stl-profiling,stack-stitching
+--target-loops=n
+--count-flops
+--jit-profiling
+--benchmarks=dram,mcdram,cpu_cache,flop_peak,int,
+--target-gpu=none
+--
+bin/jacobi
+256
+256
+256
+10

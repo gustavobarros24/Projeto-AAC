@@ -1,0 +1,324 @@
+====================================
+ Deucalion Hardware Validation
+ Partition: gpu
+ Host: gnx503.deucalion.macc.fccn.pt
+ Date: Wed  3 Dec 23:40:39 WET 2025
+===================================
+
+== Loading modules ==
+Loading module: GCC/13.3.0
+Loading module: numactl/2.0.19-GCCcore-14.2.0
+Loading module: STREAM/5.10-GCC-13.3.0
+Loading module: OpenBLAS/0.3.27-GCC-13.3.0
+Loading module: OpenMPI/5.0.3-GCC-13.3.0
+
+== lscpu ==
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              128
+On-line CPU(s) list: 0-127
+Thread(s) per core:  1
+Core(s) per socket:  64
+Socket(s):           2
+NUMA node(s):        8
+Vendor ID:           AuthenticAMD
+CPU family:          23
+Model:               49
+Model name:          AMD EPYC 7742 64-Core Processor
+Stepping:            0
+CPU MHz:             2250.000
+CPU max MHz:         2250.0000
+CPU min MHz:         1500.0000
+BogoMIPS:            4500.05
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            16384K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+NUMA node2 CPU(s):   32-47
+NUMA node3 CPU(s):   48-63
+NUMA node4 CPU(s):   64-79
+NUMA node5 CPU(s):   80-95
+NUMA node6 CPU(s):   96-111
+NUMA node7 CPU(s):   112-127
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sme sev sev_es
+
+== /proc/cpuinfo (first 27 lines) ==
+processor	: 0
+vendor_id	: AuthenticAMD
+cpu family	: 23
+model		: 49
+model name	: AMD EPYC 7742 64-Core Processor
+stepping	: 0
+microcode	: 0x8301055
+cpu MHz		: 2250.000
+cache size	: 512 KB
+physical id	: 0
+siblings	: 64
+core id		: 0
+cpu cores	: 64
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 16
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca sme sev sev_es
+bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass
+bogomips	: 4500.05
+TLB size	: 3072 4K pages
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 43 bits physical, 48 bits virtual
+power management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]
+
+== numactl --hardware ==
+available: 8 nodes (0-7)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+node 0 size: 64324 MB
+node 0 free: 63422 MB
+node 1 cpus: 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+node 1 size: 64507 MB
+node 1 free: 64122 MB
+node 2 cpus: 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+node 2 size: 64507 MB
+node 2 free: 63854 MB
+node 3 cpus: 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+node 3 size: 64495 MB
+node 3 free: 64142 MB
+node 4 cpus: 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79
+node 4 size: 64470 MB
+node 4 free: 63913 MB
+node 5 cpus: 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95
+node 5 size: 64507 MB
+node 5 free: 64263 MB
+node 6 cpus: 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111
+node 6 size: 64507 MB
+node 6 free: 64083 MB
+node 7 cpus: 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127
+node 7 size: 64506 MB
+node 7 free: 64175 MB
+node distances:
+node   0   1   2   3   4   5   6   7 
+  0:  10  12  12  12  32  32  32  32 
+  1:  12  10  12  12  32  32  32  32 
+  2:  12  12  10  12  32  32  32  32 
+  3:  12  12  12  10  32  32  32  32 
+  4:  32  32  32  32  10  12  12  12 
+  5:  32  32  32  32  12  10  12  12 
+  6:  32  32  32  32  12  12  10  12 
+  7:  32  32  32  32  12  12  12  10 
+
+== /proc/meminfo ==
+MemTotal:       528206212 kB
+MemFree:        524266156 kB
+MemAvailable:   522897096 kB
+Buffers:            5212 kB
+Cached:           277348 kB
+SwapCached:            0 kB
+Active:            43976 kB
+Inactive:         593264 kB
+Active(anon):        616 kB
+Inactive(anon):   395184 kB
+Active(file):      43360 kB
+Inactive(file):   198080 kB
+Unevictable:       31264 kB
+Mlocked:           31264 kB
+SwapTotal:      93245436 kB
+SwapFree:       93245436 kB
+Dirty:               204 kB
+Writeback:             0 kB
+AnonPages:        387400 kB
+Mapped:           249320 kB
+Shmem:             18224 kB
+KReclaimable:     111760 kB
+Slab:             896184 kB
+SReclaimable:     111760 kB
+SUnreclaim:       784424 kB
+KernelStack:       45888 kB
+PageTables:        14524 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    357348540 kB
+Committed_AS:    1519188 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+Percpu:           153088 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:    202752 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      522156 kB
+DirectMap2M:    31842304 kB
+DirectMap1G:    504365056 kB
+
+== dmidecode --type memory ==
+# dmidecode 3.2
+/sys/firmware/dmi/tables/smbios_entry_point: Permission denied
+Scanning /dev/mem for entry point.
+/dev/mem: Permission denied
+dmidecode failed (likely insufficient privileges)
+
+== GPU info (if present) ==
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Wed Dec  3 23:40:45 2025
+Driver Version                            : 550.90.07
+CUDA Version                              : 12.4
+
+Attached GPUs                             : 4
+GPU 00000000:2F:00.0
+    Product Name                          : NVIDIA A100-SXM4-40GB
+    Product Brand                         : NVIDIA
+    Product Architecture                  : Ampere
+    Display Mode                          : Enabled
+    Display Active                        : Disabled
+    Persistence Mode                      : Enabled
+    Addressing Mode                       : None
+    MIG Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    Accounting Mode                       : Disabled
+    Accounting Mode Buffer Size           : 4000
+    Driver Model
+        Current                           : N/A
+        Pending                           : N/A
+    Serial Number                         : 1323920037756
+    GPU UUID                              : GPU-6798b5be-a55e-cc17-dfde-a50b262c45fd
+    Minor Number                          : 0
+    VBIOS Version                         : 92.00.19.00.13
+    MultiGPU Board                        : No
+    Board ID                              : 0x2f00
+    Board Part Number                     : 692-2G506-0202-002
+    GPU Part Number                       : 20B0-884-A1
+    FRU Part Number                       : N/A
+    Module ID                             : 3
+    Inforom Version
+        Image Version                     : G506.0202.00.02
+        OEM Object                        : 2.0
+        ECC Object                        : 6.16
+        Power Management Object           : N/A
+    Inforom BBX Object Flush
+        Latest Timestamp                  : N/A
+        Latest Duration                   : N/A
+    GPU Operation Mode
+        Current                           : N/A
+        Pending                           : N/A
+    GPU C2C Mode                          : N/A
+    GPU Virtualization Mode
+        Virtualization Mode               : None
+        Host VGPU Mode                    : N/A
+        vGPU Heterogeneous Mode           : N/A
+    GPU Reset Status
+        Reset Required                    : No
+        Drain and Reset Recommended       : No
+    GSP Firmware Version                  : 550.90.07
+    IBMNPU
+        Relaxed Ordering Mode             : N/A
+    PCI
+        Bus                               : 0x2F
+        Device                            : 0x00
+        Domain                            : 0x0000
+nvidia-smi failed
+
+== STREAM-like bandwidth benchmark ==
+
+Running: stream_1Kx10M (this may take a while)...
+OMP_NUM_THREADS set to 128
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 10000000 (elements), Offset = 0 (elements)
+Memory per array = 76.3 MiB (= 0.1 GiB).
+Total memory required = 228.9 MiB (= 0.2 GiB).
+Each kernel will be executed 1000 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 128
+Number of Threads counted = 128
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 6248 microseconds.
+   (= 6248 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:         1761387.5     0.000143     0.000091     0.012483
+Scale:        1720740.1     0.000147     0.000093     0.012537
+Add:          1921055.3     0.000186     0.000125     0.012700
+Triad:        1921055.3     0.000186     0.000125     0.012350
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+
+Running: stream_1Kx100M (this may take a while)...
+OMP_NUM_THREADS set to 128
+-------------------------------------------------------------
+STREAM version $Revision: 5.10 $
+-------------------------------------------------------------
+This system uses 8 bytes per array element.
+-------------------------------------------------------------
+Array size = 100000000 (elements), Offset = 0 (elements)
+Memory per array = 762.9 MiB (= 0.7 GiB).
+Total memory required = 2288.8 MiB (= 2.2 GiB).
+Each kernel will be executed 1000 times.
+ The *best* time for each kernel (excluding the first iteration)
+ will be used to compute the reported bandwidth.
+-------------------------------------------------------------
+Number of Threads requested = 128
+Number of Threads counted = 128
+-------------------------------------------------------------
+Your clock granularity/precision appears to be 1 microseconds.
+Each test below will take on the order of 6737 microseconds.
+   (= 6737 clock ticks)
+Increase the size of the arrays if this shows that
+you are not getting at least 20 clock ticks per test.
+-------------------------------------------------------------
+WARNING -- The above is only a rough guideline.
+For best results, please be sure you know the
+precision of your system timer.
+-------------------------------------------------------------
+Function    Best Rate MB/s  Avg time     Min time     Max time
+Copy:          172658.4     0.019235     0.009267     0.036634
+Scale:         166148.1     0.019131     0.009630     0.036217
+Add:           179897.2     0.023893     0.013341     0.041639
+Triad:         186251.4     0.023100     0.012886     0.043028
+-------------------------------------------------------------
+Solution Validates: avg error less than 1.000000e-13 on all three arrays
+-------------------------------------------------------------
+
+== FLOPS mini-benchmark ==
+gcc -O3 -fopenmp -march=native -o bin/flops_bench src/flops_bench.c
+Running FLOPS mini-benchmark...
+FLOPS benchmark:
+  iterations     : 50000000000
+  threads        : 128
+  time           : 1.581 s
+  approx GFLOP/s : 253.01
+
+== HPL benchmark ==
+Skipping HPL benchmark for GPU partition.
+
+Hardware validation finished.
